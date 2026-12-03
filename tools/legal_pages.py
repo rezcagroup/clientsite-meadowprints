@@ -1,6 +1,7 @@
 """Privacy policy, terms and accessibility statement. Called from build_seo.py."""
 
 UPDATED = "September 30, 2026"
+PRIVACY_UPDATED = "December 3, 2026"
 EMAIL = "meadowprintsembroidery@gmail.com"
 PHONE_HTML = '<a href="tel:+17327636078">(732) 763-6078</a>'
 MAIL_HTML = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
@@ -12,7 +13,7 @@ PRIVACY = f"""
 <p>When you fill out a quote, product request or contact form, we collect what you type in: your name, email address, phone number (optional), the product, quantity, decoration and deadline you're interested in, and any project notes or message. If you email us artwork, logos or designs, we receive those files and your email address.</p>
 
 <h3>Information collected automatically</h3>
-<p>Like most websites, standard technical logs (such as IP address and browser type) are kept to deliver the site and keep it secure. We do not use analytics, advertising pixels or tracking cookies.</p>
+<p>Like most websites, our hosting provider keeps standard technical logs (such as IP address, browser type and pages requested) to deliver the site and keep it secure. When you submit a form, the page you sent it from is included so we know which product or page you were looking at. We do not use analytics, advertising pixels or tracking cookies.</p>
 
 <h3>How we use your information</h3>
 <ul>
@@ -24,7 +25,14 @@ PRIVACY = f"""
 </ul>
 
 <h3>Who we share it with</h3>
-<p>We do not sell, rent or share your personal information.</p>
+<p>We do not sell or rent your personal information, and we do not share it for advertising. We use a few service providers to run the site and handle your requests. They process information only to provide their service to us:</p>
+<ul>
+  <li><strong>Formspree</strong> (formspree.io) receives the information you submit through our quote, product request and contact forms and forwards it to us by email.</li>
+  <li><strong>Google (Gmail)</strong> hosts our business email, so form submissions and any emails or artwork you send us are stored in our Gmail account.</li>
+  <li><strong>Vercel</strong> (vercel.com) hosts this website and keeps the standard technical logs described above.</li>
+  <li><strong>Google Fonts</strong> supplies the fonts used on this site. When a page loads, your browser requests the fonts from Google, which receives your IP address and browser information.</li>
+</ul>
+<p>Each provider handles information under its own privacy policy. We may also disclose information if required by law, or to protect our rights or the safety of others.</p>
 
 <h3>Your artwork</h3>
 <p>Logos and designs you send us are used only to produce your orders. We keep them, and any stitch files we create from them, so we can handle reorders. Ask us and we'll delete them.</p>
@@ -121,7 +129,7 @@ def build(B):
   <div class="container">
     <div class="breadcrumbs"><a href="/">Home</a> / {h1}</div>
     <h1>{h1}</h1>
-    <p class="muted mb0">Last updated {UPDATED}</p>
+    <p class="muted mb0">Last updated {PRIVACY_UPDATED if path == "privacy.html" else UPDATED}</p>
   </div>
 </section>
 
