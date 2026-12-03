@@ -141,9 +141,9 @@ section.container, section.container-wide { padding-top: 76px; padding-bottom: 7
 .btn-primary { background: var(--green-600); color: #fff; border-color: var(--green-800); box-shadow: var(--shadow-sm); }
 .btn-primary:hover { background: var(--green-700); color:#fff; transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--green-900); }
 .btn-primary:active { transform: translate(0,0); box-shadow: 1px 1px 0 var(--green-900); }
-.btn-accent { background: var(--hivis); color: #fff; border-color: #b34400; box-shadow: var(--shadow-sm); }
-.btn-accent:hover { background: #e85f13; color:#fff; transform: translate(-2px,-2px); box-shadow: 5px 5px 0 #7a2f00; }
-.btn-accent:active { transform: translate(0,0); box-shadow: 1px 1px 0 #7a2f00; }
+.btn-accent { background: var(--hivis); color: #fff; border-color: #a8105c; box-shadow: var(--shadow-sm); }
+.btn-accent:hover { background: var(--marigold); color:#fff; border-color: var(--marigold-dark); transform: translate(-2px,-2px); box-shadow: 5px 5px 0 #0b5560; }
+.btn-accent:active { transform: translate(0,0); box-shadow: 1px 1px 0 #0b5560; }
 .btn-outline { background: transparent; color: var(--graphite); border: 2px solid var(--graphite); }
 .btn-outline:hover { background: var(--graphite); color: #fff; }
 .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.65); }
@@ -443,7 +443,7 @@ section.container, section.container-wide { padding-top: 76px; padding-bottom: 7
 .dz-list li .dz-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; color:var(--ink); }
 .dz-list li .dz-size { font-family:var(--font-mono); color:var(--muted); font-size:.74rem; }
 .dz-list li .dz-remove { background:none; border:none; color:var(--hivis); cursor:pointer; font-size:1.1rem; padding:2px 6px; border-radius:var(--radius-sm); }
-.dz-list li .dz-remove:hover { background:rgba(255,106,26,.12); }
+.dz-list li .dz-remove:hover { background:rgba(23,176,196,.12); }
 
 /* ---------- Accordion (FAQ) ---------- */
 .accordion { border:2px solid var(--graphite); border-radius: var(--radius); overflow:hidden; background:#fff; }
