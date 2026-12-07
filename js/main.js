@@ -368,3 +368,117 @@ document.addEventListener("DOMContentLoaded", () => {
   document.fonts && document.fonts.ready.then(() => { layout(true); kick(); });
   layout(true); kick();
 })();
+
+// ---------- Homepage "Our work" hallway ----------
+// Real job photos hang on both walls of a 3D hallway; scrolling (or dragging) walks the camera down it.
+window.HALL_PICKS = ["IMG_0342","IMG_0839","IMG_9054","IMG_9102","IMG_9895","IMG_0374","IMG_0280","IMG_9779",
+                     "IMG_0093","IMG_9689","IMG_8892","IMG_0617","IMG_9817","IMG_9174","IMG_8888","IMG_0771"];
+document.addEventListener("DOMContentLoaded", () => {
+  const sec = document.querySelector(".hall");
+  if (!sec || !window.MEADOW_GALLERY || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const stage = sec.querySelector(".hall-stage"), world = sec.querySelector(".hall-world"),
+        capEl = document.getElementById("hall-cap"), nEl = document.getElementById("hall-n");
+  const items = HALL_PICKS.map(f => MEADOW_GALLERY.find(g => g.f === f) || { f, cap: "" });
+  document.getElementById("hall-total").textContent = String(items.length).padStart(2, "0");
+  sec.classList.add("hall-live");
+
+  const P = 900;           // how far walls and floor extend behind the camera
+  let G, W, H, FW, FH, L, T, K = 0.8, frames = [], vh, lastW = 0;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function build() {
+    const phone = innerWidth < 768;
+    W = phone ? 560 : 1040; H = phone ? 600 : 660; FW = phone ? 210 : 300; FH = phone ? 280 : 390; G = phone ? 480 : 620;
+    stage.style.setProperty("--hall-persp", (phone ? 520 : 760) + "px");
+    const first = 700;
+    const depthOf = i => first + i * G / 2;
+    L = depthOf(items.length - 1) + 1100;
+    T = L - (phone ? 900 : 1150);
+    const wall = side => {
+      const frs = items.map((g, i) => {
+        if ((i % 2 === 0) !== (side === "l")) return "";
+        const pos = depthOf(i) + P - FW / 2;
+        return `<figure class="hall-frame" data-i="${i}" style="${side === "l" ? "left" : "right"}:${pos}px;width:${FW}px;height:${FH}px">` +
+               `<img data-src="images/products/${g.f}.jpg?v=8" alt="${esc(g.cap)}" decoding="async">` +
+               `<figcaption><b>${String(i + 1).padStart(2, "0")}</b>${esc(g.cap)}</figcaption></figure>`;
+      }).join("");
+      const geo = side === "l" ? `left:${-W / 2}px` : `left:${W / 2 - (L + P)}px`;
+      const rot = side === "l" ? "rotateY(90deg)" : "rotateY(-90deg)";
+      return `<div class="hall-wall ${side}" style="${geo};top:${-H / 2}px;width:${L + P}px;height:${H}px;transform:translateZ(${P}px) ${rot}">${frs}</div>`;
+    };
+    world.innerHTML =
+      `<div class="hall-floor" style="left:${-W / 2}px;top:${H / 2}px;width:${W}px;height:${L + P}px;transform:translateZ(${P}px) rotateX(-90deg)"></div>` +
+      `<div class="hall-ceil" style="left:${-W / 2}px;top:${-H / 2 - (L + P)}px;width:${W}px;height:${L + P}px;transform:translateZ(${P}px) rotateX(90deg)"></div>` +
+      wall("l") + wall("r") +
+      `<div class="hall-end" style="left:${-W / 2}px;top:${-H / 2}px;width:${W}px;height:${H}px;transform:translateZ(${-L}px)"><strong>Yours<br>next.</strong><span>Get a free quote</span></div>`;
+    frames = [...world.querySelectorAll(".hall-frame")].map(el => ({ el, i: +el.dataset.i, d: depthOf(+el.dataset.i), img: el.querySelector("img"), loaded: false }));
+    frames.sort((a, b) => a.i - b.i);
+  }
+  function layout(force) {
+    if (sec.classList.contains("show-grid")) { sec.style.height = ""; return; }
+    if (!force && innerWidth === lastW) return;
+    lastW = innerWidth; vh = innerHeight;
+    build();
+    sec.style.height = Math.round(vh + T * K) + "px";
+  }
+
+  let raf = 0, active = false, shown = -1;
+  function frame() {
+    raf = 0;
+    if (sec.classList.contains("show-grid")) return;
+    const y = scrollY - sec.offsetTop, p = clamp(y / (T * K)), cam = p * T;
+    const yaw = Math.sin(p * Math.PI * 2) * 5;
+    world.style.transform = `rotateY(${yaw.toFixed(2)}deg) translate3d(0,0,${cam.toFixed(1)}px)`;
+    let best = 0, bestD = 1e9;
+    for (const f of frames) {
+      const ahead = f.d - cam;                       // distance in front of the camera
+      if (!f.loaded && ahead < 3600) { f.img.src = f.img.dataset.src; f.loaded = true; }
+      f.el.style.opacity = clamp((ahead + 300) / 400).toFixed(2);
+      const score = Math.abs(ahead - 650);
+      if (score < bestD) { bestD = score; best = f.i; }
+    }
+    if (best !== shown) {
+      shown = best;
+      nEl.textContent = String(best + 1).padStart(2, "0");
+      capEl.textContent = items[best].cap || " ";
+    }
+    if (active) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  new IntersectionObserver(([e]) => { active = e.isIntersecting; if (active) kick(); }, { rootMargin: "200px 0px" }).observe(sec);
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", () => { layout(); kick(); });
+
+  // mouse drag walks the hall (touch keeps native scrolling)
+  let drag = null;
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("button,a")) return;
+    drag = { x: e.clientX, y: e.clientY }; stage.classList.add("dragging"); stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const d = (drag.y - e.clientY) + (drag.x - e.clientX);
+    drag = { x: e.clientX, y: e.clientY };
+    scrollBy(0, d * 1.8);
+  });
+  const end = () => { drag = null; stage.classList.remove("dragging"); };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+
+  // Hallway / Grid toggle
+  const grid = document.getElementById("hall-grid");
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "btn btn-outline hall-back"; back.textContent = "Walk the hallway";
+  grid.appendChild(back);
+  function setView(v) {
+    sec.classList.toggle("show-grid", v === "grid");
+    sec.querySelectorAll(".hall-toggle button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+    layout(true);
+    sec.scrollIntoView({ behavior: "auto", block: "start" });
+    kick();
+  }
+  sec.querySelectorAll(".hall-toggle button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+  back.addEventListener("click", () => setView("hall"));
+
+  layout(true); kick();
+});
