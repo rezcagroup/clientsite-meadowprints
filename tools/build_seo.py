@@ -20,7 +20,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://www.meadowprintsandembroidery.com"
-ASSET_V = "36"
+ASSET_V = "38"
 TODAY = datetime.date.today().isoformat()
 
 BUSINESS = {
@@ -1116,7 +1116,9 @@ def build_llms(catalog):
     towns = "\n".join(f"- [{label}]({url(p)})" for p, label, *_ in AREAS) + "\n\n" + towns
     brands = "\n".join(f"- [{name}]({BASE}/brands/{slug}): {count} styles" for name, slug, count, _ in catalog["brands"])
     import work_pages
+    import guide_pages
     work_md = "\n".join(f"- [{name} uniforms]({BASE}/work-apparel/{slug})" for slug, name, *_ in work_pages.INDUSTRIES)
+    guides_md = "\n".join(f"- [{g[5]}]({url(guide_pages.guide_path(g[0]))}): {g[4]}" for g in guide_pages.GUIDES)
     text = f"""# {b["name"]}
 
 > {b["legal"]} is a custom apparel shop in Monmouth County, New Jersey. It screen prints, embroiders and direct-to-garment prints t-shirts, polos, hoodies, jackets, hats, bags and workwear for businesses, teams, schools and events. There is no walk-in storefront; customers order by phone, email or the website and receive a free digital proof before anything is produced.
@@ -1164,6 +1166,12 @@ Meadow Prints focuses on crew and company orders: work tees, hi-vis and ANSI saf
 - [How ordering works]({url("how-it-works.html")})
 - [FAQ]({url("faq.html")})
 - [Contact]({url("contact.html")})
+
+## Guides
+
+Buying guides that answer common questions about decoration methods, pricing, sizing, timelines and workwear. [All guides]({url("guides.html")})
+
+{guides_md}
 
 ## Product catalog
 
@@ -1239,7 +1247,9 @@ def main():
     work = work_pages.build(sys.modules[__name__])
     import more_pages
     more = more_pages.build(sys.modules[__name__])
-    total = build_sitemap(work + more + towns + legal, catalog)
+    import guide_pages
+    guides = guide_pages.build(sys.modules[__name__])
+    total = build_sitemap(work + more + guides + towns + legal, catalog)
     build_robots()
     build_llms(catalog)
     import work_pages
@@ -1247,6 +1257,7 @@ def main():
         ("Services", ["custom-t-shirts.html", "screen-printing.html", "embroidery.html", "bulk-t-shirts.html", "hi-vis-safety-apparel.html"]),
         ("Work apparel for companies and trades", ["work-apparel.html"] + [f"work-apparel/{s}.html" for s, *_ in work_pages.INDUSTRIES]),
         ("Teams, schools and events", ["team-uniforms.html", "school-spirit-wear.html", "fundraiser-shirts.html", "event-shirts.html"]),
+        ("Guides", guides[1:]),
         ("Frequently asked questions", ["faq.html"]),
         ("Service areas", ["custom-apparel-new-jersey.html"] + [town_file(t[0]) for t in TOWNS]),
     ])

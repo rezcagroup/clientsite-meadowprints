@@ -4,3 +4,4 @@
 
 # internal, not for public repo
 pricing/
+tools/__pycache__/

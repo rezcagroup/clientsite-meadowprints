@@ -585,3 +585,23 @@ section.container, section.container-wide { padding-top: 76px; padding-bottom: 7
 @media (max-width: 360px) {
   .btn-lg { padding: 14px 16px; font-size: .95rem; letter-spacing: .03em; }
 }
+
+/* Guides */
+.guide h2 { margin: 44px 0 14px; font-size: clamp(1.4rem, 2.6vw, 1.9rem); scroll-margin-top: 100px; }
+.guide p, .guide li { color: var(--slate); line-height: 1.7; }
+.guide ul, .guide ol { padding-left: 22px; margin: 0 0 1rem; }
+.guide li { margin-bottom: 8px; }
+.guide li strong, .guide p strong { color: var(--ink); }
+.quick-answer { background: var(--green-50); border: 2px solid var(--graphite); border-left: 8px solid var(--marigold); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-md); }
+.quick-answer p { color: var(--ink); font-size: 1.05rem; }
+.guide-toc { margin: 28px 0 8px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.guide-toc strong { font-family: var(--font-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.guide-toc ol { margin: 10px 0 0; }
+.guide-toc li { margin-bottom: 4px; }
+.table-wrap { overflow-x: auto; margin: 0 0 1rem; border: 2px solid var(--graphite); border-radius: var(--radius); }
+.guide-table { width: 100%; border-collapse: collapse; background: #fff; font-size: .93rem; min-width: 560px; }
+.guide-table th, .guide-table td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.guide-table thead th { background: var(--graphite); color: #fff; font-family: var(--font-mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; }
+.guide-table tbody th { color: var(--ink); font-weight: 700; }
+.guide-table tbody tr:nth-child(even) { background: var(--cream); }
+.guide-table td { color: var(--slate); }
