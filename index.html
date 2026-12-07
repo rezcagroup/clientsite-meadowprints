@@ -25,14 +25,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meadow Prints & Embroidery","url":"https://www.meadowprintsandembroidery.com/"}</script>
 <!-- seo:end -->
 <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=41">
+<link rel="stylesheet" href="css/styles.css?v=42">
 </head>
 <body>
 <div id="site-header"></div>
 
 <!-- HERO (embroidery machine video; plays once and stops on the finished logo) -->
 <style>
-  .hero-video { position: relative; overflow: hidden; border-bottom: 2px solid var(--graphite); background: #001434; min-height: 560px; display: flex; align-items: center; padding: 0; }
+  .hero-video { position: relative; overflow: hidden; border-bottom: 2px solid var(--graphite); background: var(--bg); min-height: min(860px, calc(100vh - 118px)); display: flex; align-items: center; padding: 0; }
   .hero-video .media { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(62%, 1100px); height: auto; aspect-ratio: 16 / 9;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%); mask-image: linear-gradient(90deg, transparent 0, #000 24%); }
   .hero-video video, .hero-video .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -41,11 +41,11 @@
   .hero-video .copy { max-width: 480px; padding: 64px 0 72px; color: #fff; }
   .hero-video .eyebrow { color: #fff; border-color: rgba(255,255,255,.55); }
   .hero-video h1 { color: #fff; font-size: clamp(2.3rem, 4.4vw, 3.6rem); }
-  .hero-video h1 span { color: #ff4fa3; }
+  .hero-video h1 span { color: var(--pink); }
   .hero-video .lead { color: #d7deea; max-width: 36ch; }
   .hero-video .btn-outline { color: #fff; border-color: #fff; }
   .hero-video .btn-outline:hover { background: #fff; color: var(--graphite); }
-  .hero-video .hero-trust { background: rgba(255,255,255,.96); }
+  .hero-video .hero-trust { background: transparent; border: none; border-top: 2px dashed rgba(170,190,230,.22); border-radius: 0; margin-top: 34px; }
   @media (max-width: 1000px) {
     .hero-video { display: block; min-height: 0; }
     .hero-video .media { position: relative; top: auto; transform: none; height: auto; width: 100%; aspect-ratio: 16 / 9; -webkit-mask-image: none; mask-image: none; }
@@ -81,6 +81,9 @@
     </div>
   </div>
 </section>
+
+<!-- THREAD TAPES -->
+<div class="tapes"><div class="tape tape-pink" aria-hidden="true"><div class="tape-run"><span>Quality</span><i>&#10022;</i><span>Precision</span><i>&#10022;</i><span>Every stitch</span><i>&#10022;</i><span>Screen printing</span><i>&#10022;</i><span>Embroidery</span><i>&#10022;</i><span>DTG</span><i>&#10022;</i><span>Work apparel</span><i>&#10022;</i><span>Hi-vis</span><i>&#10022;</i><span>Team gear</span><i>&#10022;</i><span>Monmouth County, NJ</span><i>&#10022;</i><span>Quality</span><i>&#10022;</i><span>Precision</span><i>&#10022;</i><span>Every stitch</span><i>&#10022;</i><span>Screen printing</span><i>&#10022;</i><span>Embroidery</span><i>&#10022;</i><span>DTG</span><i>&#10022;</i><span>Work apparel</span><i>&#10022;</i><span>Hi-vis</span><i>&#10022;</i><span>Team gear</span><i>&#10022;</i><span>Monmouth County, NJ</span><i>&#10022;</i></div></div><div class="tape tape-cyan" aria-hidden="true"><div class="tape-run"><span>Quality</span><i>&#10022;</i><span>Precision</span><i>&#10022;</i><span>Every stitch</span><i>&#10022;</i><span>Screen printing</span><i>&#10022;</i><span>Embroidery</span><i>&#10022;</i><span>DTG</span><i>&#10022;</i><span>Work apparel</span><i>&#10022;</i><span>Hi-vis</span><i>&#10022;</i><span>Team gear</span><i>&#10022;</i><span>Monmouth County, NJ</span><i>&#10022;</i><span>Quality</span><i>&#10022;</i><span>Precision</span><i>&#10022;</i><span>Every stitch</span><i>&#10022;</i><span>Screen printing</span><i>&#10022;</i><span>Embroidery</span><i>&#10022;</i><span>DTG</span><i>&#10022;</i><span>Work apparel</span><i>&#10022;</i><span>Hi-vis</span><i>&#10022;</i><span>Team gear</span><i>&#10022;</i><span>Monmouth County, NJ</span><i>&#10022;</i></div></div></div>
 
 <!-- LOGO STRIP -->
 <section class="section-sm">
@@ -166,31 +169,26 @@
   </div>
 </section>
 
-<!-- SERVICES (scroll scene: giant letters slide behind a product photo, strip slides in on the dark band) -->
+<!-- SERVICES: pinned scene; outline letters drift behind while the patch strip slides left -->
 <section class="svc" id="services" aria-labelledby="svc-title">
   <div class="svc-scene">
-    <div class="svc-readout" aria-hidden="true"><small>Stitch speed</small><b id="svc-spm">0000</b><small>SPM</small></div>
-    <div class="svc-giant" aria-hidden="true">Our Services</div>
-    <figure class="svc-photo"><img src="images/products/IMG_9629.jpg?v=8" alt="Hi-vis safety hoodie with an embroidered company logo, made by Meadow Prints &amp; Embroidery" loading="lazy"><figcaption>Embroidered hi-vis &middot; in-house</figcaption></figure>
-    <div class="svc-band">
-      <div class="svc-strip">
-        <div class="svc-lead">
-          <h2 id="svc-title">Everything your crew wears.<br>Printed or stitched.<br><span>Under one roof.</span></h2>
-          <div class="svc-lead-copy">
-            <p>From one embroidered polo to 500 screen-printed tees, we match the method to your design and tell you honestly which looks best.</p>
-            <p>One shop means one point of contact, a free proof within 24 hours and production in-house in Monmouth County.</p>
-          </div>
-        </div>
-        <div class="svc-cards">
-          <a class="svc-card" href="screen-printing"><span class="ico" data-icon="printer"></span><h3>Screen<br>printing</h3><p>Bold, durable prints for 12 pieces and up, with the price per shirt dropping as your order grows.</p><span class="more">Screen printing &rarr;</span></a>
-          <a class="svc-card" href="embroidery"><span class="ico" data-icon="thread"></span><h3>Custom<br>embroidery</h3><p>Stitched logos on polos, caps, jackets and bags, with free digitizing kept on file for reorders.</p><span class="more">Embroidery &rarr;</span></a>
-          <a class="svc-card" href="custom-t-shirts"><span class="ico" data-icon="palette"></span><h3>DTG<br>printing</h3><p>Full-color, photo-detail prints with no screens and no minimums on many items.</p><span class="more">Custom t-shirts &rarr;</span></a>
-          <a class="svc-card" href="work-apparel"><span class="ico" data-icon="jacket"></span><h3>Work apparel<br>&amp; hi-vis</h3><p>Crew tees, ANSI hi-vis, Carhartt and outerwear for contractors and trades, in bulk.</p><span class="more">Work apparel &rarr;</span></a>
-          <a class="svc-card" href="use-cases"><span class="ico" data-icon="people"></span><h3>Teams, schools<br>&amp; events</h3><p>Jerseys with names and numbers, spirit wear, fundraiser and event shirts, youth to adult.</p><span class="more">Who we work with &rarr;</span></a>
-        </div>
-      </div>
-      <span class="svc-pill">Our services</span>
+    <div class="svc-top">
+      <span class="eyebrow">01 &middot; What we do</span>
+      <div class="svc-readout" aria-hidden="true"><small>Stitch speed</small><b id="svc-spm">0000</b><small>SPM</small></div>
     </div>
+    <div class="svc-giant" aria-hidden="true">Our services &#10022; Our services</div>
+    <div class="svc-strip">
+      <div class="svc-lead">
+        <h2 id="svc-title">Everything your crew wears.<br>Printed or stitched.<br><span>Under one roof.</span></h2>
+        <p>From one embroidered polo to 500 screen-printed tees, we match the method to your design and tell you honestly which looks best. Free proof within 24 hours, made in-house in Monmouth County.</p>
+      </div>
+      <a class="svc-card" href="screen-printing"><span class="svc-no">01</span><span class="ico" data-icon="printer"></span><h3>Screen<br>printing</h3><p>Bold, durable prints for 12 pieces and up. The price per shirt drops as your order grows.</p><span class="more">Screen printing &rarr;</span></a>
+      <a class="svc-card" href="embroidery"><span class="svc-no">02</span><span class="ico" data-icon="thread"></span><h3>Custom<br>embroidery</h3><p>Stitched logos on polos, caps, jackets and bags. Free digitizing, kept on file for reorders.</p><span class="more">Embroidery &rarr;</span></a>
+      <a class="svc-card" href="custom-t-shirts"><span class="svc-no">03</span><span class="ico" data-icon="palette"></span><h3>DTG<br>printing</h3><p>Full-color, photo-detail prints with no screens and no minimums on many items.</p><span class="more">Custom t-shirts &rarr;</span></a>
+      <a class="svc-card" href="work-apparel"><span class="svc-no">04</span><span class="ico" data-icon="jacket"></span><h3>Work apparel<br>&amp; hi-vis</h3><p>Crew tees, ANSI hi-vis, Carhartt and outerwear for contractors and trades, in bulk.</p><span class="more">Work apparel &rarr;</span></a>
+      <a class="svc-card" href="use-cases"><span class="svc-no">05</span><span class="ico" data-icon="people"></span><h3>Teams, schools<br>&amp; events</h3><p>Jerseys with names and numbers, spirit wear, fundraiser and event shirts, youth to adult.</p><span class="more">Who we work with &rarr;</span></a>
+    </div>
+    <div class="svc-thread" aria-hidden="true"><span></span></div>
   </div>
 </section>
 
@@ -368,8 +366,8 @@
 </section>
 
 <div id="site-footer"></div>
-<script src="js/main.js?v=41"></script>
-<script src="js/products-data.js?v=41"></script>
+<script src="js/main.js?v=42"></script>
+<script src="js/products-data.js?v=42"></script>
 <script>
   // render bestsellers
   const wrap = document.getElementById("bestsellers");
