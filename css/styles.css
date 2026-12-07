@@ -1000,3 +1000,16 @@ body > section.cta-band::before { background: repeating-linear-gradient(90deg, r
 .field select { -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: 44px !important; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232bb8ec' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px; }
+
+/* Marquee strip (replaces the crossed tapes): flat, quiet, industrial */
+.tapes { display: none; }
+.strip-marquee { position: relative; overflow: hidden; background: var(--bg-3); padding: 22px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.strip-marquee::before, .strip-marquee::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: repeating-linear-gradient(90deg, rgba(170,190,230,.22) 0 10px, transparent 10px 18px); }
+.strip-marquee::before { top: 7px; } .strip-marquee::after { bottom: 7px; }
+.strip-run { display: flex; align-items: center; gap: 34px; width: max-content; white-space: nowrap; animation: tape 60s linear infinite; }
+.strip-run span { font-family: var(--font-head); font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; color: #8f9bb6; }
+.strip-run i { width: 6px; height: 6px; background: var(--cyan); transform: rotate(45deg); flex: 0 0 auto; }
+.strip-marquee:hover .strip-run { animation-play-state: paused; }
+@media (max-width: 640px) { .strip-marquee { padding: 18px 0; } .strip-run { gap: 24px; } .strip-run span { font-size: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .strip-run { animation: none; } }
+.logos { gap: 10px 40px; }
