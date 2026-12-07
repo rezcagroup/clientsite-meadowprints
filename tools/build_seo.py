@@ -20,7 +20,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://www.meadowprintsandembroidery.com"
-ASSET_V = "38"
+ASSET_V = "39"
 TODAY = datetime.date.today().isoformat()
 
 BUSINESS = {
@@ -677,7 +677,7 @@ def build_town(i, town, photos):
     <span class="eyebrow">Work apparel</span>
     <h2>Uniforms for {esc(name)} contractors &amp; crews</h2>
     <p class="lead" style="max-width:60ch;margin:0 auto">Bulk work shirts, hi-vis safety apparel and Carhartt workwear for local trades, with your logo kept on file for reorders.</p>
-    <div class="chip-row mt3" style="justify-content:center">{work_chips()}
+    <div class="chip-row trade-grid mt3" style="justify-content:center">{work_chips()}
       <a class="chip active" href="work-apparel">All work apparel</a>
     </div>
   </div>

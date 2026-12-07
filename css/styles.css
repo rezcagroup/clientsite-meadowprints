@@ -605,3 +605,10 @@ section.container, section.container-wide { padding-top: 76px; padding-bottom: 7
 .guide-table tbody th { color: var(--ink); font-weight: 700; }
 .guide-table tbody tr:nth-child(even) { background: var(--cream); }
 .guide-table td { color: var(--slate); }
+
+/* Trade chips: tidy 2-column tiles on phones instead of a ragged centered wrap */
+@media (max-width: 640px) {
+  .chip-row.trade-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; max-width:520px; margin-left:auto; margin-right:auto; }
+  .chip-row.trade-grid .chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .chip-row.trade-grid .chip { display:flex; align-items:center; justify-content:center; text-align:center; min-height:52px; padding:8px 10px; font-size:.74rem; line-height:1.25; letter-spacing:.03em; white-space:normal; }
+}

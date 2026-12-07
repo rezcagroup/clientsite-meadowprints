@@ -326,7 +326,7 @@ def build(B):
   <div class="container center">
     <span class="eyebrow">More trades we outfit</span>
     <h2>Uniforms for every trade</h2>
-    <div class="chip-row mt3" style="justify-content:center">{industry_chips(B, slug)}
+    <div class="chip-row trade-grid mt3" style="justify-content:center">{industry_chips(B, slug)}
       <a class="chip" href="hi-vis-safety-apparel">Hi-Vis &amp; Safety</a>
       <a class="chip active" href="work-apparel">All work apparel</a>
     </div>
