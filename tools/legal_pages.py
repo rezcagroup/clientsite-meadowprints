@@ -30,7 +30,6 @@ PRIVACY = f"""
   <li><strong>Formspree</strong> (formspree.io) receives the information you submit through our quote, product request and contact forms and forwards it to us by email.</li>
   <li><strong>Google (Gmail)</strong> hosts our business email, so form submissions and any emails or artwork you send us are stored in our Gmail account.</li>
   <li><strong>Vercel</strong> (vercel.com) hosts this website and keeps the standard technical logs described above.</li>
-  <li><strong>Google Fonts</strong> supplies the fonts used on this site. When a page loads, your browser requests the fonts from Google, which receives your IP address and browser information.</li>
 </ul>
 <p>Each provider handles information under its own privacy policy. We may also disclose information if required by law, or to protect our rights or the safety of others.</p>
 

@@ -155,6 +155,7 @@ function buildFooter() {
         <div>© ${new Date().getFullYear()} Meadow Prints &amp; Embroidery LLC. All rights reserved.</div>
         <div><a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="accessibility">Accessibility</a> · <a href="tel:+17327636078">(732) 763-6078</a></div>
       </div>
+      <div class="footer-giant" aria-hidden="true">Meadow Prints</div>
     </div>
   </footer>`;
 }
@@ -317,3 +318,53 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+
+// ---------- Homepage services scroll scene ----------
+// Giant letters slide behind the product photo while the dark-band strip slides in from the right.
+// Without JS (or with reduced motion) the section stays a normal block with a sideways-scrolling strip.
+(function () {
+  const sec = document.querySelector(".svc");
+  if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const scene = sec.querySelector(".svc-scene"), strip = sec.querySelector(".svc-strip"),
+        giant = sec.querySelector(".svc-giant"), cards = [...sec.querySelectorAll(".svc-card")],
+        out = document.getElementById("svc-spm");
+  sec.classList.add("svc-live");
+  const A = 0.35;                       // viewports of lead-in before the strip moves
+  let vw, vh, B, stripW, giantW, lastW = 0, lastH = 0;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  function layout(force) {
+    const w = innerWidth, h = innerHeight;
+    if (!force && w === lastW && Math.abs(h - lastH) < 120) return;   // ignore mobile URL-bar jitter
+    lastW = vw = w; lastH = vh = h;
+    stripW = strip.scrollWidth; giantW = giant.scrollWidth;
+    B = (stripW + 0.45 * vw) / vw * 1.1;
+    sec.style.height = Math.round((1 + A + B) * vh) + "px";
+  }
+  let lastY = scrollY, lastT = performance.now(), speed = 0, shown = -1, active = false, raf = 0;
+  function frame(t) {
+    raf = 0;
+    const y = scrollY - sec.offsetTop;
+    const q = clamp(y / (A * vh)), r = clamp((y - A * vh) / (B * vh)), g = clamp(y / ((A + B) * vh));
+    strip.style.transform = `translate3d(${(vw - r * (stripW + 0.45 * vw)).toFixed(1)}px,0,0)`;
+    giant.style.transform = `translate3d(${(vw - g * (giantW + vw)).toFixed(1)}px,0,0)`;
+    scene.classList.toggle("settled", q >= 0.94);
+    for (const c of cards) {
+      const left = c.getBoundingClientRect().left;
+      c.style.setProperty("--s", (clamp((0.98 - left / vw) / 0.3, -0.4, 1.6) * 100).toFixed(1) + "%");
+    }
+    const dt = Math.max(1, t - lastT), v = Math.abs(scrollY - lastY) / dt * 1000;   // px per second
+    lastY = scrollY; lastT = t;
+    speed += (v - speed) * 0.12;
+    const spm = Math.min(1200, Math.round(speed / 32 * 12));   // stitches per minute, capped like a real machine
+    if (spm !== shown) { shown = spm; out.textContent = String(spm).padStart(4, "0"); }
+    if (active || speed > 1) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  new IntersectionObserver(([e]) => { active = e.isIntersecting; if (active) kick(); }, { rootMargin: "200px 0px" }).observe(sec);
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", () => { layout(); kick(); });
+  addEventListener("load", () => { layout(true); kick(); });
+  document.fonts && document.fonts.ready.then(() => { layout(true); kick(); });
+  layout(true); kick();
+})();

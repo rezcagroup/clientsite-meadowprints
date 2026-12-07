@@ -20,7 +20,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://www.meadowprintsandembroidery.com"
-ASSET_V = "39"
+ASSET_V = "40"
 TODAY = datetime.date.today().isoformat()
 
 BUSINESS = {
@@ -504,8 +504,7 @@ def seo_block(path, title, desc, schemas, image="images/hero/hero.jpg"):
     return "\n".join(lines)
 
 
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600;700;800'
-         '&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">')
+FONTS = '<link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>'
 
 
 def page(path, title, desc, schemas, body, scripts=""):
@@ -515,8 +514,6 @@ def page(path, title, desc, schemas, body, scripts=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {seo_block(path, title, desc, schemas)}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONTS}
 <link rel="stylesheet" href="css/styles.css?v={ASSET_V}">
 </head>
@@ -1072,6 +1069,7 @@ def patch_existing():
         else:
             src, n = re.subn(r"<title>.*?</title>\s*<meta name=\"description\"[^>]*>", lambda m: block, src, count=1, flags=re.S)
             assert n == 1, path
+        src = re.sub(r'<link rel="preconnect" href="https://fonts\.(?:googleapis|gstatic)\.com"[^>]*>\n?', '', src)
         src = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">', FONTS, src, count=1)
         if FONTS not in src:   # every page must load the fonts itself (styles.css no longer imports them)
             src = src.replace('<link rel="stylesheet" href="css/styles.css', FONTS + '\n<link rel="stylesheet" href="css/styles.css', 1)
