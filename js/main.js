@@ -97,7 +97,7 @@ function buildHeader() {
   ).join("");
 
   return `
-  <div class="topbar">Free shipping on orders over $100 · Real humans, no order minimums on many items · <a href="quote">Get a free quote</a></div>
+  <div class="topbar"><span class="tb-long">Free shipping on orders over $100 · Real humans, no order minimums on many items · </span><span class="tb-short">Free proof in 24 hours · </span><a href="quote">Get a free quote</a></div>
   <header class="site-header">
     <div class="container-wide nav">
       <a class="brand" href="/" aria-label="Meadow Prints & Embroidery LLC - home">${LOGO}</a>
@@ -186,6 +186,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const f = document.getElementById("site-footer");
   if (h) h.innerHTML = buildHeader();
   if (f) f.innerHTML = buildFooter();
+  // Phone action bar: quote + call always one tap away (not on the quote/contact pages themselves)
+  if (!/^\/(quote|contact)(\.html)?\/?$/.test(location.pathname)) {
+    document.body.insertAdjacentHTML("beforeend",
+      `<div class="m-cta" id="mCta"><a class="btn btn-accent" href="quote">Get a free quote</a>` +
+      `<a class="m-call" href="tel:+17327636078" aria-label="Call (732) 763-6078"><span data-icon="phone"></span></a></div>`);
+    document.body.classList.add("has-m-cta");
+    const bar = document.getElementById("mCta");
+    const ends = [...document.querySelectorAll(".cta-band, .site-footer")];
+    const seen = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+      bar.classList.toggle("hide", seen.size > 0);
+    });
+    ends.forEach(el => io.observe(el));
+  }
   iconify();
 
   // section addresses: /use-cases/sports, /how-it-works/guarantee, /about/careers
@@ -326,7 +341,13 @@ document.addEventListener("DOMContentLoaded", () => {
 // Without JS (or with reduced motion) the strip is a normal sideways-scrolling row.
 (function () {
   const sec = document.querySelector(".svc");
-  if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!sec) return;
+  if (innerWidth < 768 || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const lead = sec.querySelector(".svc-lead"), strip = sec.querySelector(".svc-strip");
+    if (lead && strip) strip.before(lead);
+    sec.classList.add("svc-swipe");
+    return;
+  }
   const strip = sec.querySelector(".svc-strip"), giant = sec.querySelector(".svc-giant"),
         cards = [...sec.querySelectorAll(".svc-card")], thread = sec.querySelector(".svc-thread"),
         out = document.getElementById("svc-spm");
@@ -466,19 +487,23 @@ document.addEventListener("DOMContentLoaded", () => {
   stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
 
   // Hallway / Grid toggle
+  // The photo grid is the default view; "Walk the hallway" opens the 3D walk-through.
   const grid = document.getElementById("hall-grid");
-  const back = document.createElement("button");
-  back.type = "button"; back.className = "btn btn-outline hall-back"; back.textContent = "Walk the hallway";
-  grid.appendChild(back);
-  function setView(v) {
+  const actions = grid.querySelector(".hall-actions");
+  const walk = document.createElement("button");
+  walk.type = "button"; walk.className = "btn btn-accent hall-walk";
+  walk.innerHTML = '<span data-icon="run"></span> Walk the hallway';
+  if (actions) actions.prepend(walk); else grid.appendChild(walk);
+  if (typeof iconify === "function") iconify(walk);
+  function setView(v, jump = true) {
     sec.classList.toggle("show-grid", v === "grid");
     sec.querySelectorAll(".hall-toggle button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
     layout(true);
-    sec.scrollIntoView({ behavior: "auto", block: "start" });
+    if (jump) scrollTo({ top: sec.offsetTop - (v === "grid" ? 90 : 0), behavior: "auto" });
     kick();
   }
   sec.querySelectorAll(".hall-toggle button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
-  back.addEventListener("click", () => setView("hall"));
+  walk.addEventListener("click", () => setView("hall"));
 
-  layout(true); kick();
+  setView("grid", false);
 });
