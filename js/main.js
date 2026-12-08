@@ -509,25 +509,26 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// ---------- Background videos: never show a play button ----------
-// iPhones in Low Power Mode (and some data-saver settings) refuse autoplay and show a play button.
-// We hide the button with CSS, show the still image underneath while blocked, and start the video
-// on the visitor's first tap anywhere on the page (taps are allowed to start playback).
+// ---------- Background videos: always play on load, never show a play button ----------
+// iPhones in Low Power Mode (and some data-saver settings) refuse to autoplay video. Animated images
+// still play there, so when play() is refused we swap in an animated WebP of the same clip
+// (data-anim on the <video>), which starts immediately and ends on the same final frame.
 (function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const vids = [...document.querySelectorAll("video[autoplay], video[data-autoplay]")];
-  if (!vids.length) return;
-  const tryPlay = v => {
+  vids.forEach(v => {
+    let swapped = false;
+    const swap = () => {
+      if (swapped || !v.dataset.anim || !v.paused) return;
+      swapped = true;
+      const img = new Image();
+      img.className = "vid-anim"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
+      img.onload = () => v.classList.add("vid-blocked");
+      img.src = v.dataset.anim;
+      v.after(img);
+    };
     v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
     const p = v.play();
-    if (p && p.then) p.then(() => v.classList.remove("vid-blocked")).catch(() => v.classList.add("vid-blocked"));
-  };
-  vids.forEach(v => {
-    tryPlay(v);
-    v.addEventListener("playing", () => v.classList.remove("vid-blocked"));
-    // a stalled start (no "playing" within 1.5s) also counts as blocked
-    setTimeout(() => { if (v.paused && v.currentTime === 0) v.classList.add("vid-blocked"); }, 1500);
+    if (p && p.catch) p.catch(err => { if (err && err.name === "NotAllowedError") swap(); });
   });
-  const retry = () => vids.forEach(v => { if (v.paused && !v.ended) tryPlay(v); });
-  ["touchend", "click", "keydown"].forEach(ev => addEventListener(ev, retry, { passive: true, once: true }));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) retry(); });
 })();
