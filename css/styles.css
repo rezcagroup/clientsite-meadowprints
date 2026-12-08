@@ -1167,3 +1167,9 @@ p, li { line-height: 1.7; }
 .svc-card h3, .svc-card p { background: none !important; -webkit-text-fill-color: currentColor; }
 .svc-card h3 { color: var(--head); }
 .svc-card p { color: var(--text); }
+
+/* Background videos: hide every native play/controls overlay (iOS Low Power Mode shows one) */
+video::-webkit-media-controls, video::-webkit-media-controls-panel, video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-start-playback-button, video::-webkit-media-controls-play-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
+.hero-video video { pointer-events: none; transition: opacity .4s ease; }
+.hero-video video.vid-blocked { opacity: 0; }

@@ -507,3 +507,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setView("grid", false);
 });
+
+
+// ---------- Background videos: never show a play button ----------
+// iPhones in Low Power Mode (and some data-saver settings) refuse autoplay and show a play button.
+// We hide the button with CSS, show the still image underneath while blocked, and start the video
+// on the visitor's first tap anywhere on the page (taps are allowed to start playback).
+(function () {
+  const vids = [...document.querySelectorAll("video[autoplay], video[data-autoplay]")];
+  if (!vids.length) return;
+  const tryPlay = v => {
+    v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+    const p = v.play();
+    if (p && p.then) p.then(() => v.classList.remove("vid-blocked")).catch(() => v.classList.add("vid-blocked"));
+  };
+  vids.forEach(v => {
+    tryPlay(v);
+    v.addEventListener("playing", () => v.classList.remove("vid-blocked"));
+    // a stalled start (no "playing" within 1.5s) also counts as blocked
+    setTimeout(() => { if (v.paused && v.currentTime === 0) v.classList.add("vid-blocked"); }, 1500);
+  });
+  const retry = () => vids.forEach(v => { if (v.paused && !v.ended) tryPlay(v); });
+  ["touchend", "click", "keydown"].forEach(ev => addEventListener(ev, retry, { passive: true, once: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) retry(); });
+})();
