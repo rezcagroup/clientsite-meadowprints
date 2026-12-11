@@ -20,7 +20,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://www.meadowprintsandembroidery.com"
-ASSET_V = "53"
+ASSET_V = "54"
 TODAY = datetime.date.today().isoformat()
 
 BUSINESS = {
@@ -1196,27 +1196,87 @@ Buying guides that answer common questions about decoration methods, pricing, si
 
 
 def build_404():
+    four = "M70 30H130V150H150V186H130V230H92V186H0V152Z M92 150V78L50 150Z"
+    zero = ("M60 30H90A60 60 0 0 1 150 90V170A60 60 0 0 1 90 230H60A60 60 0 0 1 0 170V90A60 60 0 0 1 60 30Z "
+            "M75 68A37 37 0 0 1 112 105V155A37 37 0 0 1 75 192A37 37 0 0 1 38 155V105A37 37 0 0 1 75 68Z")
+    digits = [(four, 30), (zero, 225), (four, 420)]
+    masks = "".join(
+        f'<mask id="nf-m{i}" maskUnits="userSpaceOnUse" x="-20" y="0" width="200" height="260">'
+        f'<rect class="nf-sweep nf-d{i}" x="-6" y="24" width="162" height="212" fill="#fff"/></mask>'
+        f'<mask id="nf-r{i}" maskUnits="userSpaceOnUse" x="-20" y="0" width="200" height="260">'
+        f'<path class="nf-run nf-d{i}" pathLength="1" d="{d}" fill="none" stroke="#fff" stroke-width="14"/></mask>'
+        for i, (d, x) in enumerate(digits))
+    glyphs = "".join(
+        f'<path class="nf-satin" mask="url(#nf-m{i})" transform="translate({x} 0)" d="{d}"/>'
+        f'<path class="nf-edge" mask="url(#nf-r{i})" transform="translate({x} 0)" d="{d}"/>'
+        for i, (d, x) in enumerate(digits))
     body = f"""
-<section class="page-hero">
-  <div class="container center">
-    <span class="eyebrow">Page not found</span>
-    <h1>That page has moved or does not exist</h1>
-    <p class="lead" style="max-width:56ch;margin:0 auto">Try one of these instead, or call us at (732) 763-6078.</p>
-    <div class="hero-cta" style="justify-content:center">
-      <a class="btn btn-primary btn-lg" href="/">Home</a>
-      <a class="btn btn-outline btn-lg" href="products">Browse Products</a>
-      <a class="btn btn-outline btn-lg" href="quote">Get a Free Quote</a>
+<section class="page-hero nf-hero">
+  <div class="container nf-grid">
+    <div class="nf-copy">
+      <span class="eyebrow">Error 404 &middot; Dropped stitch</span>
+      <h1>We dropped a stitch.</h1>
+      <p class="lead">This page came unthreaded. It moved, or the link has a typo. Pick a spot below and we will get you back on track, or call us at <a href="tel:+17327636078">(732) 763-6078</a>.</p>
+      <p class="nf-path" aria-live="polite"><span>Missing:</span> <code id="nf-missing">this page</code></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="/">Home</a>
+        <a class="btn btn-outline btn-lg" href="products">Browse Products</a>
+        <a class="btn btn-accent btn-lg" href="quote">Get a Free Quote</a>
+      </div>
     </div>
+    <button type="button" class="nf-patch" id="nf-patch" aria-label="Restitch the 404 patch">
+      <svg viewBox="0 0 600 300" role="img" aria-labelledby="nf-t">
+        <title id="nf-t">An embroidered 404 patch with a loose thread and needle</title>
+        <defs>
+          <pattern id="nf-sat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <rect width="8" height="8" fill="#ff2e7e"/>
+            <rect width="3" height="8" fill="#ff6aa4"/>
+            <rect x="6.5" width="1.5" height="8" fill="#c81a5e"/>
+          </pattern>
+          {masks}
+        </defs>
+        <g transform="translate(0 10)">{glyphs}</g>
+        <g class="nf-thread">
+          <path d="M550 240C574 246 590 258 580 272S560 292 582 298" fill="none" stroke="#2bb8ec" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(582 298) rotate(-70)">
+            <rect x="-3" y="-2.5" width="58" height="5" rx="2.5" fill="#dfe4ee"/>
+            <ellipse cx="46" cy="0" rx="5" ry="1.4" fill="#050c22"/>
+          </g>
+        </g>
+      </svg>
+      <span class="nf-hint" aria-hidden="true">Tap to restitch</span>
+    </button>
   </div>
 </section>
 
 <section>
   <div class="container">
+    <h2 class="nf-h2">Popular spots</h2>
+    <div class="nf-chips">
+      <a class="chip" href="custom-t-shirts">Custom T-Shirts</a>
+      <a class="chip" href="embroidery">Embroidery</a>
+      <a class="chip" href="screen-printing">Screen Printing</a>
+      <a class="chip" href="work-apparel">Work Apparel</a>
+      <a class="chip" href="team-uniforms">Team Uniforms</a>
+      <a class="chip" href="gallery">Our Work</a>
+      <a class="chip" href="guides">Guides</a>
+      <a class="chip" href="faq">FAQ</a>
+      <a class="chip" href="contact">Contact</a>
+    </div>
     {service_grid()}
   </div>
 </section>
 """
-    html = page("404.html", "Page Not Found | Meadow Prints & Embroidery", "The page you were looking for could not be found.", [], body)
+    script = """<script>
+(function(){
+  var p = location.pathname; if (p && p !== "/404" && p !== "/404.html") document.getElementById("nf-missing").textContent = p;
+  var b = document.getElementById("nf-patch");
+  b.addEventListener("click", function(){ b.classList.remove("nf-go"); void b.offsetWidth; b.classList.add("nf-go"); });
+  b.classList.add("nf-go");
+})();
+</script>
+"""
+    html = page("404.html", "Page Not Found | Meadow Prints & Embroidery", "The page you were looking for could not be found.", [], body, script)
     html = html.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">')
     html = html.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
                         '<meta name="viewport" content="width=device-width, initial-scale=1">\n<base href="/">')
