@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.meadowprintsandembroidery.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.meadowprintsandembroidery.com/products"},{"@type":"ListItem","position":3,"name":"T-Shirts","item":"https://www.meadowprintsandembroidery.com/products/t-shirts"},{"@type":"ListItem","position":4,"name":"Women's Perfect Weight CVC Tee","item":"https://www.meadowprintsandembroidery.com/product/women-s-perfect-weight-cvc-tee"}]}</script>
 <!-- seo:end -->
 <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=55">
+<link rel="stylesheet" href="css/styles.css?v=57">
 </head>
 <body>
 <div id="site-header"></div>
@@ -41,7 +41,7 @@
         <div class="pd-thumbs" id="pdThumbs"></div>
         <div class="card" style="padding:22px;margin-top:16px">
           <h3 style="margin-top:0">About this product</h3>
-          <p class="muted" id="p-long" style="margin-bottom:0">District DT188 - Women&#x27;s Perfect Weight CVC Tee, ready for custom print or embroidery. Available in a range of colors and sizes, ready for your custom print or embroidery.</p>
+          <p class="muted" id="p-long" style="margin-bottom:0">District DT188 - Women&#x27;s Perfect Weight CVC Tee, ready for custom print or embroidery. Available in a range of colors and sizes, ready for your custom print or embroidery.</p><p class="muted pd-origin"><strong>Country of origin:</strong> Imported. The exact country can vary by color and size and is printed on the garment label. Decoration is done by Meadow Prints in New Jersey.</p>
         </div>
       </div>
 
@@ -83,28 +83,28 @@
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 
             <div class="form-row">
-              <div class="field"><label>Name</label><input name="name" required placeholder="Your name"></div>
-              <div class="field"><label>Email</label><input name="email" type="email" required placeholder="you@email.com"></div>
+              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required placeholder="Your name"></div>
+              <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required placeholder="you@email.com"></div>
             </div>
             <div class="form-row">
-              <div class="field"><label>Phone (optional)</label><input name="phone" placeholder="(555) 555-1234"></div>
-              <div class="field"><label>Quantity needed</label>
-                <select name="quantity" required>
+              <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" placeholder="(555) 555-1234"></div>
+              <div class="field"><label for="f-quantity">Quantity needed</label>
+                <select id="f-quantity" name="quantity" required>
                   <option value="">Select…</option>
                   <option>Under 12</option><option>12-24</option><option>25-49</option><option>50-99</option><option>100-249</option><option>250+</option>
                 </select>
               </div>
             </div>
             <div class="form-row">
-              <div class="field"><label>Decoration</label>
-                <select name="decoration"><option>Screen Printing</option><option>Embroidery</option><option>Direct-to-Garment</option><option>Not sure - help me choose</option></select>
+              <div class="field"><label for="f-decoration">Decoration</label>
+                <select id="f-decoration" name="decoration"><option>Screen Printing</option><option>Embroidery</option><option>Direct-to-Garment</option><option>Not sure - help me choose</option></select>
               </div>
-              <div class="field"><label>Need it by (optional)</label><input name="deadline" type="date"></div>
+              <div class="field"><label for="f-deadline">Need it by (optional)</label><input id="f-deadline" name="deadline" type="date"></div>
             </div>
 
             <div class="field">
-              <label>Colors &amp; sizes</label>
-              <input name="colorsizes" placeholder="e.g. Forest green, sizes S-XL, mostly M/L">
+              <label for="f-colorsizes">Colors &amp; sizes</label>
+              <input id="f-colorsizes" name="colorsizes" placeholder="e.g. Forest green, sizes S-XL, mostly M/L">
             </div>
 
             <div class="field">
@@ -113,11 +113,12 @@
             </div>
 
             <div class="field">
-              <label>Project details</label>
-              <textarea name="notes" placeholder="Tell us about your design, event, placement (front/back/sleeve), or anything else that helps."></textarea>
+              <label for="f-notes">Project details</label>
+              <textarea id="f-notes" name="notes" placeholder="Tell us about your design, event, placement (front/back/sleeve), or anything else that helps."></textarea>
             </div>
 
             <button class="btn btn-primary btn-lg btn-block" type="submit">Request My Free Mockup</button>
+        <p class="form-privacy">By sending this form you agree to let us contact you about your request. We never sell your information. See our <a href="privacy">Privacy Policy</a>.</p>
             <div class="form-note" style="margin-top:16px"><span data-icon="leaf"></span> Free mockup &amp; quote within 24h · No charge until you approve · 100% happiness guarantee</div>
           </form>
         </div>
@@ -161,9 +162,9 @@
 </section>
 
 <div id="site-footer"></div>
-<script src="js/main.js?v=55"></script>
-<script src="js/products-data.js?v=55"></script>
-<script src="js/sanmar-catalog.js?v=55"></script>
+<script src="js/main.js?v=57"></script>
+<script src="js/products-data.js?v=57"></script>
+<script src="js/sanmar-catalog.js?v=57"></script>
 <script>
   // /product/<name> is the real address; old ?id= links still work and are rewritten to it
   const params = new URLSearchParams(location.search);

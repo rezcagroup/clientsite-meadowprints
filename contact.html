@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.meadowprintsandembroidery.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.meadowprintsandembroidery.com/contact"}]}</script>
 <!-- seo:end -->
 <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=55">
+<link rel="stylesheet" href="css/styles.css?v=57">
 </head>
 <body>
 <div id="site-header"></div>
@@ -56,12 +56,13 @@
           <p class="form-error" role="alert" style="display:none;background:#fde8f1;border-left:4px solid var(--hivis);padding:12px 14px;margin-bottom:16px;color:var(--ink)"></p>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <div class="form-row">
-            <div class="field"><label>Name</label><input name="name" required placeholder="Your name"></div>
-            <div class="field"><label>Email</label><input name="email" type="email" required placeholder="you@email.com"></div>
+            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required placeholder="Your name"></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required placeholder="you@email.com"></div>
           </div>
-          <div class="field"><label>Topic</label><select name="topic"><option>New order / quote</option><option>Existing order</option><option>Fundraising</option><option>Careers</option><option>Something else</option></select></div>
-          <div class="field"><label>Message</label><textarea name="message" required placeholder="How can we help?"></textarea></div>
+          <div class="field"><label for="f-topic">Topic</label><select id="f-topic" name="topic"><option>New order / quote</option><option>Existing order</option><option>Fundraising</option><option>Careers</option><option>Something else</option></select></div>
+          <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" required placeholder="How can we help?"></textarea></div>
           <button class="btn btn-primary btn-lg btn-block" type="submit">Send Message</button>
+        <p class="form-privacy">By sending this form you agree to let us contact you about your request. We never sell your information. See our <a href="privacy">Privacy Policy</a>.</p>
         </form>
       </div>
 
@@ -94,6 +95,6 @@
 </section>
 
 <div id="site-footer"></div>
-<script src="js/main.js?v=55"></script>
+<script src="js/main.js?v=57"></script>
 </body>
 </html>

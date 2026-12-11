@@ -20,7 +20,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://www.meadowprintsandembroidery.com"
-ASSET_V = "55"
+ASSET_V = "57"
 TODAY = datetime.date.today().isoformat()
 
 BUSINESS = {
@@ -981,7 +981,7 @@ def build_services():
          ("Free design help", "No designer? Tell us the idea and we will mock it up for you."),
          ("No minimum on many items", "Order a handful or a few hundred. We will tell you where the price breaks are."),
          ("Adult and youth sizes", "Mix sizes and even shirt colors in a single order."),
-         ("100% happiness guarantee", "If something is not right with your order, we reprint it or refund it.")],
+         ("Happiness guarantee", "If something is not right with your order and you tell us within 7 days, we reprint it or refund it.")],
         [("What is the minimum order for custom t-shirts?",
           "Many products have no minimum. Screen printing is best at 12 pieces and up; smaller orders are usually done with direct-to-garment printing."),
          ("How long do custom t-shirts take?",
@@ -1224,7 +1224,7 @@ def build_404():
         <a class="btn btn-accent btn-lg" href="quote">Get a Free Quote</a>
       </div>
     </div>
-    <button type="button" class="nf-patch" id="nf-patch" aria-label="Restitch the 404 patch">
+    <button type="button" class="nf-patch" id="nf-patch" aria-label="Tap to restitch the 404 patch">
       <svg viewBox="0 0 600 300" role="img" aria-labelledby="nf-t">
         <title id="nf-t">An embroidered 404 patch with a loose thread and needle</title>
         <defs>

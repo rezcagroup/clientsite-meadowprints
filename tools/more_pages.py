@@ -21,6 +21,8 @@ PAGES = [
        "Both are high-visibility ratings under the ANSI/ISEA 107 standard. Class 3 garments carry more fluorescent and reflective material - including on the sleeves - for the highest visibility. Check your job site or employer requirements to see which class you need."),
       ("Will printing or embroidering a logo affect the safety rating?",
        "We keep logos off the reflective striping and place them on the chest or another solid panel. If your safety program has specific rules for decoration, tell us on your quote and we'll plan around them."),
+      ("Who certifies the ANSI rating?",
+       "The ANSI/ISEA 107 class is certified by the garment's manufacturer, and it's printed on the label inside each garment. We only sell hi-vis items as Class 2 or Class 3 when the manufacturer certifies them that way, and we keep decoration off the reflective tape. Always confirm the class on the label meets your job site's requirements."),
       ("Can you add our logo to safety vests in bulk?",
        "Yes. Hi-vis vests, hoodies and jackets can be ordered in crew quantities with your logo, and we keep the file on hand for reorders."),
       ("Do you have hi-vis caps?",

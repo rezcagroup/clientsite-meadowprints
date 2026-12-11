@@ -122,7 +122,8 @@ def build_products(B, root, products):
                     f'<div id="p-brand" class="pc-brand" style="font-size:.85rem;margin-bottom:10px">Blank: {B.esc(p["brand"])}</div>', "brand")
         html = sub1(html, r'<p class="lead" id="p-blurb">.*?</p>', f'<p class="lead" id="p-blurb">{B.esc(p["blurb"])}</p>', "blurb")
         html = sub1(html, r'<p class="muted" id="p-long" style="margin-bottom:0">.*?</p>',
-                    f'<p class="muted" id="p-long" style="margin-bottom:0">{B.esc(p["blurb"])} Available in a range of colors and sizes, ready for your custom print or embroidery.</p>', "long")
+                    f'<p class="muted" id="p-long" style="margin-bottom:0">{B.esc(p["blurb"])} Available in a range of colors and sizes, ready for your custom print or embroidery.</p>'
+                    '<p class="muted pd-origin"><strong>Country of origin:</strong> Imported. The exact country can vary by color and size and is printed on the garment label. Decoration is done by Meadow Prints in New Jersey.</p>', "long")
         (root / path).write_text(html)
         paths.append(path)
     return paths
