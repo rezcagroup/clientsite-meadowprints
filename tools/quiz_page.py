@@ -1,0 +1,146 @@
+"""'Stitch it or print it?' decoration method quiz. Called from build_seo.py."""
+import json
+
+PATH = "method-quiz.html"
+
+# id, question, helper, options: (label, sub, scores {E: embroidery, S: screen printing, D: DTG}, flag)
+QUESTIONS = [
+    ("item", "What are you decorating?", "Pick the main item. Choose the last option if it's a mix.", [
+        ("T-shirts &amp; tanks", "Tees, long sleeves, tanks", {"S": 2, "D": 1}, ""),
+        ("Hoodies &amp; sweatshirts", "Pullovers, zips, crews", {"S": 2, "E": 1}, ""),
+        ("Polos &amp; button-downs", "Office, golf, front desk", {"E": 3}, ""),
+        ("Hats &amp; beanies", "Caps, truckers, knits", {"E": 4}, ""),
+        ("Jackets &amp; bags", "Outerwear, totes, backpacks", {"E": 3, "S": 1}, ""),
+        ("A mix of items", "Tees plus polos, hats, etc.", {}, "mix"),
+    ]),
+    ("qty", "How many pieces?", "A rough number is fine.", [
+        ("Under 12", "One-offs and small runs", {"D": 3, "E": 1, "S": -2}, "small"),
+        ("12 to 24", "A small crew or team", {"S": 1, "E": 1, "D": 1}, ""),
+        ("25 to 99", "Most teams and businesses", {"S": 2, "E": 1}, ""),
+        ("100 or more", "Events, schools, big crews", {"S": 3, "E": 1, "D": -1}, "bulk"),
+    ]),
+    ("colors", "How many colors are in your design?", "Count the ink or thread colors in your logo.", [
+        ("1 or 2 colors", "Simple logo or text", {"S": 2, "E": 1}, ""),
+        ("3 or 4 colors", "A typical full logo", {"S": 1, "E": 1}, ""),
+        ("Full color or a photo", "Gradients, shading, photos", {"D": 4, "E": -2, "S": -1}, "photo"),
+        ("Not sure yet", "We'll help you figure it out", {}, ""),
+    ]),
+    ("size", "How big should the design be?", "Where it goes on the garment.", [
+        ("Small", "Left chest, sleeve or hat front", {"E": 3}, ""),
+        ("Medium", "Center chest, about 8 inches", {"S": 1, "E": 1, "D": 1}, ""),
+        ("Large", "Full front or full back", {"S": 3, "D": 1, "E": -3}, "large"),
+    ]),
+    ("look", "What look are you going for?", "Go with your gut.", [
+        ("Premium &amp; professional", "Clean, raised, built to impress", {"E": 3}, ""),
+        ("Bold &amp; bright", "Punchy color that pops", {"S": 3}, ""),
+        ("Soft &amp; detailed", "Smooth feel, lots of detail", {"D": 2, "S": 1}, ""),
+        ("No preference", "Whatever works best", {}, ""),
+    ]),
+    ("use", "How will it be worn?", "Tells us how tough it needs to be.", [
+        ("Daily workwear", "Washed often, worn hard", {"E": 2, "S": 1}, ""),
+        ("A one-time event", "Races, reunions, parties", {"S": 2, "D": 1}, ""),
+        ("Team or school uniforms", "Games, practices, spirit wear", {"S": 2, "E": 1}, ""),
+        ("Merch or giveaways", "Selling or handing out", {"S": 2, "D": 1}, ""),
+    ]),
+]
+
+RESULTS = {
+    "E": {
+        "name": "Embroidery", "eyebrow": "Stitch it", "decoration": "Embroidery",
+        "lead": "A stitched logo is the way to go. It looks sharp, feels premium and holds up to years of washing.",
+        "why": ["Thread adds texture and a professional finish that ink can't match",
+                "It's the standard for polos, hats, jackets and bags",
+                "Your logo is digitized once and the file is saved for every reorder"],
+        "link": ("embroidery", "How embroidery works"),
+    },
+    "S": {
+        "name": "Screen printing", "eyebrow": "Print it", "decoration": "Screen Printing",
+        "lead": "Screen printing fits your order. Bold, durable color at the best price per shirt, and it gets cheaper as the order grows.",
+        "why": ["Thick, vivid ink that stands up to heavy wear and washing",
+                "The best value once you're past a couple dozen pieces",
+                "Handles large full-front and full-back designs easily"],
+        "link": ("screen-printing", "How screen printing works"),
+    },
+    "D": {
+        "name": "DTG printing", "eyebrow": "Print it, full color", "decoration": "Direct-to-Garment",
+        "lead": "Direct-to-garment (DTG) printing fits best. It prints full color and photo detail with no setup, so small runs make sense.",
+        "why": ["Unlimited colors, gradients and fine detail",
+                "No screens to set up, so one-offs and small orders stay affordable",
+                "A soft print you can barely feel on cotton tees"],
+        "link": ("custom-t-shirts", "Custom tees and DTG"),
+    },
+    "SPLIT": {
+        "name": "A split order", "eyebrow": "Stitch some, print some", "decoration": "Help me choose",
+        "lead": "Do both. Embroider the polos, hats and jackets, and screen print the tees and hoodies. Same logo, one order, and each piece gets the method that looks best on it.",
+        "why": ["Thread on the premium pieces, ink on the everyday ones",
+                "Your logo stays consistent across every item",
+                "One proof, one quote, one pickup or delivery"],
+        "link": ("how-it-works", "How ordering works"),
+    },
+}
+
+
+def band(cls=""):
+    """Teaser band used on the homepage and service pages."""
+    return f"""
+<section class="quiz-band{(' ' + cls) if cls else ''}">
+  <div class="container quiz-band-inner">
+    <div class="quiz-band-copy">
+      <span class="eyebrow">Stitch it or print it?</span>
+      <h2>Not sure which method fits?</h2>
+      <p class="lead">Six quick questions and we'll tell you straight: embroidery, screen printing, or a split order. Takes about a minute.</p>
+    </div>
+    <a class="btn btn-accent btn-lg quiz-band-btn" href="method-quiz">Take the 60-second quiz <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+"""
+
+
+def build(B):
+    data = {
+        "questions": [
+            {"id": qid, "q": q, "help": h, "options": [{"label": l, "sub": s, "score": sc, "flag": f} for l, s, sc, f in opts]}
+            for qid, q, h, opts in QUESTIONS
+        ],
+        "results": RESULTS,
+    }
+    body = f"""
+<section class="page-hero quiz-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> / Method quiz</div>
+    <span class="eyebrow">Stitch it or print it?</span>
+    <h1>Find the right method in 60 seconds</h1>
+    <p class="lead" style="max-width:58ch">Answer six quick questions about your order and we'll recommend embroidery, screen printing, DTG or a split order, then carry your answers into a free quote.</p>
+  </div>
+</section>
+
+<section class="quiz-section">
+  <div class="container">
+    <div class="quiz" id="quiz" aria-live="polite">
+      <div class="quiz-top">
+        <span class="quiz-count" id="quiz-count">Question 1 of {len(QUESTIONS)}</span>
+        <div class="quiz-progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+      </div>
+      <div id="quiz-stage"></div>
+      <div class="quiz-nav">
+        <button type="button" class="quiz-back" id="quiz-back" hidden>&larr; Back</button>
+      </div>
+      <noscript><p>This quiz needs JavaScript. You can also <a href="quote">request a free quote</a> and choose "Help me choose".</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container center" style="max-width:640px">
+    <p class="muted">Still unsure? Call us at <a href="tel:+17327636078">(732) 763-6078</a> or read our guide to <a href="guides">screen printing vs. embroidery vs. DTG</a>.</p>
+  </div>
+</section>
+"""
+    script = f"""<script>window.MEADOW_QUIZ = {json.dumps(data)};</script>
+<script src="js/quiz.js?v={B.ASSET_V}"></script>
+"""
+    title = "Stitch It or Print It? Embroidery vs. Screen Printing Quiz | Meadow Prints"
+    desc = "Not sure whether to embroider or screen print your logo? Answer six quick questions and get a straight recommendation, then a free quote."
+    html = B.page(PATH, title, desc, [B.breadcrumb_ld([("Home", "index.html"), ("Method quiz", PATH)])], body, script)
+    B.ROOT.joinpath(PATH).write_text(html)
+    return [PATH]

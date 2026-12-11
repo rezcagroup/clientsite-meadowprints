@@ -227,6 +227,15 @@ document.addEventListener("DOMContentLoaded", () => {
   // skip-link target: first block after the header
   const firstBlock = document.getElementById("site-header")?.nextElementSibling;
   if (firstBlock) { if (!firstBlock.id) firstBlock.id = "content"; else document.querySelector(".skip-link")?.setAttribute("href", "#" + firstBlock.id); firstBlock.setAttribute("tabindex", "-1"); }
+  // prefill a form from ?decoration=&quantity=&notes= (used by the method quiz)
+  const qp = new URLSearchParams(location.search);
+  const pf = document.querySelector("form[data-form]");
+  if (pf && (qp.get("decoration") || qp.get("notes"))) {
+    const pick = (name, val) => { const el = pf.querySelector(`[name="${name}"]`); if (el && val && [...el.options].some(o => o.text === val)) el.value = val; };
+    pick("decoration", qp.get("decoration")); pick("quantity", qp.get("quantity"));
+    const msg = pf.querySelector('[name="message"]');
+    if (msg && qp.get("notes") && !msg.value) msg.value = qp.get("notes") + "\n\n";
+  }
   // mobile nav
   const mob = document.getElementById("mobileNav");
   const ov = document.getElementById("overlay");

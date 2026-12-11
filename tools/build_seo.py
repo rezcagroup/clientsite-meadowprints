@@ -20,7 +20,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://www.meadowprintsandembroidery.com"
-ASSET_V = "57"
+ASSET_V = "58"
 TODAY = datetime.date.today().isoformat()
 
 BUSINESS = {
@@ -1307,7 +1307,9 @@ def main():
     more = more_pages.build(sys.modules[__name__])
     import guide_pages
     guides = guide_pages.build(sys.modules[__name__])
-    total = build_sitemap(work + more + guides + towns + legal, catalog)
+    import quiz_page
+    quiz = quiz_page.build(sys.modules[__name__])
+    total = build_sitemap(work + more + guides + towns + legal + quiz, catalog)
     build_robots()
     build_llms(catalog)
     import work_pages
