@@ -257,6 +257,14 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => { pf.querySelector('[name="first_name"]')?.focus({ preventScroll: true }); box.scrollIntoView({ block: "start", behavior: "smooth" }); }, 300);
     }
   }
+  // date fields: show a "Select a date" hint on iPhone, where Safari leaves empty date boxes blank
+  document.querySelectorAll('.field input[type="date"]').forEach(inp => {
+    const f = inp.closest(".field"); f.classList.add("has-date");
+    const hint = document.createElement("span"); hint.className = "date-hint"; hint.textContent = "Select a date"; hint.setAttribute("aria-hidden", "true");
+    f.appendChild(hint);
+    const sync = () => f.classList.toggle("is-empty", !inp.value);
+    inp.addEventListener("input", sync); inp.addEventListener("change", sync); sync();
+  });
   // mobile nav
   const mob = document.getElementById("mobileNav");
   const ov = document.getElementById("overlay");
