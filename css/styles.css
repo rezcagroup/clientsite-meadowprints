@@ -1190,7 +1190,7 @@ video::-webkit-media-controls-start-playback-button, video::-webkit-media-contro
   box-shadow: 0 0 0 6px #081433, 0 0 0 8px rgba(170,190,230,.16), 0 30px 80px rgba(0,0,0,.45); }
 .nf-patch:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 .nf-patch svg { display: block; width: 100%; height: auto; overflow: visible; }
-.nf-satin { fill: url(#nf-sat); }
+.nf-satin { fill: url(#nf-sat); fill-rule: evenodd; }
 .nf-edge { fill: none; stroke: #2bb8ec; stroke-width: 4; stroke-dasharray: 9 6; stroke-linecap: round; }
 .nf-sweep { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(1); }
 .nf-run { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
