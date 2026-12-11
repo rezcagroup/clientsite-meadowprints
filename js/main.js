@@ -575,14 +575,34 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 })();
 
-/* ---- First-visit preloader: show at least ~0.8s, then fade out once the page has loaded ---- */
+/* ---- First-visit preloader: logo holds center, then flies into the header as the screen fades ---- */
 (function () {
   const root = document.documentElement;
   if (!root.classList.contains("mp-preload")) return;
   const t0 = performance.now();
+  const finish = () => root.classList.remove("mp-preload", "mp-out");
   const done = () => {
-    const wait = Math.max(0, 800 - (performance.now() - t0 + (performance.timing ? 0 : 0)));
-    setTimeout(() => { root.classList.add("mp-out"); setTimeout(() => root.classList.remove("mp-preload", "mp-out"), 500); }, wait);
+    setTimeout(() => {
+      const target = document.querySelector(".site-header .brand-logo");
+      const r = target && target.getBoundingClientRect();
+      if (!r || !r.width || r.bottom < 0) { root.classList.add("mp-out"); setTimeout(finish, 700); return; }
+      // a copy of the logo sits exactly where the loader draws it
+      const fly = document.createElement("img");
+      fly.src = target.currentSrc || target.src; fly.alt = ""; fly.className = "mp-fly";
+      const w = 132, h = w * (target.naturalHeight || 142) / (target.naturalWidth || 200);
+      fly.style.left = (innerWidth / 2 - w / 2) + "px";
+      fly.style.top = (innerHeight / 2 - 4 - h / 2) + "px";
+      document.body.appendChild(fly);
+      target.classList.add("mp-hold");
+      root.classList.add("mp-out");
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const s = r.width / w;
+        fly.style.transform = `translate(${r.left - parseFloat(fly.style.left)}px, ${r.top - parseFloat(fly.style.top)}px) scale(${s})`;
+      }));
+      const land = () => { target.classList.remove("mp-hold"); fly.remove(); finish(); };
+      fly.addEventListener("transitionend", land, { once: true });
+      setTimeout(() => { if (fly.isConnected) land(); }, 1200);
+    }, Math.max(0, 800 - (performance.now() - t0)));
   };
   if (document.readyState === "complete") done(); else window.addEventListener("load", done, { once: true });
 })();

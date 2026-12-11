@@ -1369,7 +1369,11 @@ html.mp-preload body::before { content: ""; position: fixed; inset: 0; z-index: 
 html.mp-preload body::after { content: "Every stitch."; position: fixed; left: 0; right: 0; top: calc(50% + 146px); z-index: 10001; text-align: center;
   font-family: var(--font-mono); font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: #8290ad;
   animation: mp-failsafe .4s ease 3.2s forwards; }
-html.mp-preload.mp-out body::before, html.mp-preload.mp-out body::after { animation: mp-fade .45s ease forwards; }
+html.mp-preload.mp-out body::before { background-size: 0 0, 236px, 100% 100%; animation: mp-fade .65s ease forwards; }
+html.mp-preload.mp-out body::after { animation: mp-fade .3s ease forwards; }
+.mp-fly { position: fixed; z-index: 10002; width: 132px; height: auto; pointer-events: none; transform-origin: 0 0; will-change: transform;
+  transition: transform .85s cubic-bezier(.7,0,.2,1); }
+.brand-logo.mp-hold { visibility: hidden; }
 @keyframes mp-fade { to { opacity: 0; visibility: hidden; } }
 @keyframes mp-failsafe { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { html.mp-preload body::before, html.mp-preload body::after { display: none; } html.mp-preload body { overflow: auto; } }
