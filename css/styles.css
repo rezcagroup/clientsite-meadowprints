@@ -1388,3 +1388,17 @@ html.mp-preload.mp-out body::after { animation: mp-fade .3s ease forwards; }
 .date-hint { position: absolute; left: 17px; bottom: 17px; color: #5c6a88; font-size: 1rem; pointer-events: none; }
 .field.has-date:not(.is-empty) .date-hint { display: none; }
 @supports not (-webkit-touch-callout: none) { .date-hint { display: none; } }
+/* contact lines in the quote sidebar: icon column + text column, long email wraps cleanly */
+.contact-lines { list-style: none; margin: 18px 0 6px; padding: 0; display: grid; gap: 14px; }
+.contact-lines li { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 12px; }
+.contact-lines .cl-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(43,184,236,.4); color: var(--cyan); font-size: 1.1rem; }
+.contact-lines .cl-ico svg { width: 18px; height: 18px; }
+.contact-lines .cl-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.contact-lines small { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.contact-lines a { color: var(--head); font-weight: 600; font-size: 1rem; text-decoration: none; overflow-wrap: anywhere; line-height: 1.35; }
+.contact-lines a:hover { color: var(--cyan); }
+.contact-lines li .cl-text a { text-decoration: none; }
+/* form notes: readable font, icon in its own column */
+.form-note { position: relative; font-family: var(--font); font-size: .88rem; line-height: 1.55; padding: 14px 16px 14px 46px; border-radius: 12px; border-left-width: 3px; }
+.form-note > [data-icon]:first-child { position: absolute; left: 16px; top: 15px; color: var(--cyan); line-height: 1; }
+.form-note a { overflow-wrap: anywhere; }
