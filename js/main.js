@@ -233,19 +233,25 @@ document.addEventListener("DOMContentLoaded", () => {
   if (pf && (qp.get("decoration") || qp.get("notes"))) {
     const pick = (name, val) => { const el = pf.querySelector(`[name="${name}"]`); if (el && val && [...el.options].some(o => o.text === val)) el.value = val; };
     pick("decoration", qp.get("decoration")); pick("quantity", qp.get("quantity"));
-    const msg = pf.querySelector('[name="message"]');
-    if (msg && qp.get("notes") && !msg.value) msg.value = qp.get("notes") + "\n\n";
+    // quiz answers travel in a hidden field; the message box stays free for the customer's own notes
+    if (qp.get("notes")) {
+      let hid = pf.querySelector('[name="quiz_answers"]');
+      if (!hid) { hid = document.createElement("input"); hid.type = "hidden"; hid.name = "quiz_answers"; pf.appendChild(hid); }
+      hid.value = qp.get("notes");
+    }
     pick("product", qp.get("product"));
     const box = document.getElementById("quiz-pick-summary");
     if (box && qp.get("method")) {
       const esc = (s) => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const img = (qp.get("img") || "").match(/^images\/blanks\/[A-Za-z0-9_-]+\.jpg$/) ? qp.get("img") : "";
-      box.innerHTML = `${img ? `<img src="${img}" alt="" width="72" height="108">` : ""}
-        <div><span class="eyebrow">Your quiz pick</span>
+      const chips = (qp.get("notes") || "").split("\n").filter(l => l.includes(": ") && !/^(Method quiz result|Product):/.test(l)).map(l => `<li>${esc(l.split(": ").slice(1).join(": "))}</li>`).join("");
+      box.innerHTML = `<div class="qps-head">${img ? `<img src="${img}" alt="" width="72" height="108">` : ""}
+        <div class="qps-main"><span class="eyebrow">Your quiz pick</span>
         <strong>${esc(qp.get("pick") || qp.get("product"))}</strong>
-        <span>${esc(qp.get("method"))} &middot; ${esc(qp.get("qtylabel") || qp.get("quantity"))} pieces</span>
-        <span class="quiz-pick-note">We filled in the details below. Just add your name and email.</span></div>
-        <a href="method-quiz">Change</a>`;
+        <span>${esc(qp.get("method"))} &middot; ${esc(qp.get("qtylabel") || qp.get("quantity"))} pieces</span></div>
+        <a href="method-quiz">Change</a></div>
+        ${chips ? `<ul class="qps-chips" aria-label="Your quiz answers">${chips}</ul>` : ""}
+        <p class="qps-note">We've filled in your project details and will include your quiz answers. Just add your name and email.</p>`;
       box.hidden = false;
       pf.id = pf.id || "quote-form";
       setTimeout(() => { pf.querySelector('[name="first_name"]')?.focus({ preventScroll: true }); box.scrollIntoView({ block: "start", behavior: "smooth" }); }, 300);
@@ -567,4 +573,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const p = v.play();
     if (p && p.catch) p.catch(err => { if (err && err.name === "NotAllowedError") swap(); });
   });
+})();
+
+/* ---- First-visit preloader: show at least ~0.8s, then fade out once the page has loaded ---- */
+(function () {
+  const root = document.documentElement;
+  if (!root.classList.contains("mp-preload")) return;
+  const t0 = performance.now();
+  const done = () => {
+    const wait = Math.max(0, 800 - (performance.now() - t0 + (performance.timing ? 0 : 0)));
+    setTimeout(() => { root.classList.add("mp-out"); setTimeout(() => root.classList.remove("mp-preload", "mp-out"), 500); }, wait);
+  };
+  if (document.readyState === "complete") done(); else window.addEventListener("load", done, { once: true });
 })();

@@ -1328,3 +1328,48 @@ p a:not(.btn), dd a:not(.btn), li a:not(.btn):not(.chip), .hint a, .lead a { tex
 .quiz-pick-summary .quiz-pick-note { color: var(--dim); font-size: .8rem; }
 .quiz-pick-summary > a { color: var(--text); font-size: .85rem; text-decoration: underline; align-self: flex-start; }
 @media (max-width: 640px) { .quiz-products { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+/* ===== Form polish ===== */
+form[data-form] .field { margin-bottom: 20px; }
+form[data-form] .form-row { gap: 0 16px; }
+form[data-form] .form-row .field { margin-bottom: 20px; }
+.field label { font-family: var(--font); font-weight: 600; font-size: .86rem; letter-spacing: .01em; text-transform: none; color: var(--head); margin-bottom: 8px; }
+.field input, .field select, .field textarea { background-color: #050d25; border: 1.5px solid rgba(170,190,230,.18); border-radius: 12px; padding: 14px 16px; font-size: 1rem; transition: border-color .15s, box-shadow .15s, background .15s; }
+.field input, .field select { min-height: 54px; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(170,190,230,.32); }
+.field input:focus, .field select:focus, .field textarea:focus { background-color: #071233; border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(43,184,236,.16); }
+.field textarea { min-height: 120px; line-height: 1.5; }
+.field .hint { font-family: var(--font); font-size: .82rem; margin-top: 8px; }
+.form-step { display: flex; align-items: center; gap: 12px; font-family: var(--font); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 6px 0 18px; }
+.form-step::after { content: ""; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, rgba(170,190,230,.22) 0 8px, transparent 8px 14px); }
+.form-step span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--cyan); color: var(--cyan); letter-spacing: 0; font-size: .78rem; }
+form[data-form] .field + .form-step, form[data-form] .form-row + .form-step { margin-top: 14px; }
+.check-label { display: flex !important; gap: 12px; align-items: flex-start; font-family: var(--font) !important; font-weight: 500 !important; font-size: .9rem !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text) !important; cursor: pointer; line-height: 1.45; }
+.check-label input[type="checkbox"] { width: 20px !important; height: 20px; min-height: 0 !important; margin: 1px 0 0 !important; padding: 0; flex: 0 0 20px; accent-color: var(--pink); border-radius: 5px; }
+/* quiz pick card on the quote form */
+.quiz-pick-summary { display: block; padding: 18px; }
+.qps-head { display: flex; align-items: center; gap: 16px; }
+.qps-main { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.qps-head > a { color: var(--text); font-size: .85rem; text-decoration: underline; align-self: flex-start; }
+.qps-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; }
+.qps-chips li { font-size: .78rem; color: var(--text); border: 1px solid rgba(170,190,230,.22); border-radius: 999px; padding: 4px 11px; background: rgba(5,13,37,.5); }
+.qps-note { margin: 12px 0 0; font-size: .82rem; color: var(--dim); }
+
+.quiz-pick-summary > .qps-head { flex-direction: row; align-items: center; gap: 16px; }
+.quiz-pick-summary > .qps-head > div { flex: 1; }
+.qps-head img { width: 60px; height: 76px; object-fit: contain; background: #eef1f6; border-radius: 8px; flex: 0 0 60px; }
+
+/* ===== First-visit preloader (once per browser session) ===== */
+html.mp-preload body { overflow: hidden; }
+html.mp-preload body::before { content: ""; position: fixed; inset: 0; z-index: 10000;
+  background: url("/images/logo/logo-nav.png") center calc(50% - 4px) / 132px auto no-repeat,
+              url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2294%22%20stroke%3D%22%232bb8ec%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2294%22%20stroke%3D%22%232bb8ec%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22rotate%22%20from%3D%220%20100%20100%22%20to%3D%22360%20100%20100%22%20dur%3D%226s%22%20repeatCount%3D%22indefinite%22/%3E%3C/circle%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2294%22%20stroke%3D%22%23ff2e7e%22%20stroke-width%3D%223.5%22%20stroke-dasharray%3D%2270%20520%22%20pathLength%3D%22590%22%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22rotate%22%20from%3D%22-90%20100%20100%22%20to%3D%22270%20100%20100%22%20dur%3D%221.1s%22%20repeatCount%3D%22indefinite%22/%3E%3C/circle%3E%3C/g%3E%3C/svg%3E") center / 236px no-repeat,
+              radial-gradient(circle at 50% 50%, #0b1939 0, #050c22 45%, #030817 100%);
+  animation: mp-failsafe .4s ease 3.2s forwards; }
+html.mp-preload body::after { content: "Every stitch."; position: fixed; left: 0; right: 0; top: calc(50% + 146px); z-index: 10001; text-align: center;
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: #8290ad;
+  animation: mp-failsafe .4s ease 3.2s forwards; }
+html.mp-preload.mp-out body::before, html.mp-preload.mp-out body::after { animation: mp-fade .45s ease forwards; }
+@keyframes mp-fade { to { opacity: 0; visibility: hidden; } }
+@keyframes mp-failsafe { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { html.mp-preload body::before, html.mp-preload body::after { display: none; } html.mp-preload body { overflow: auto; } }

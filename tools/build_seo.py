@@ -20,7 +20,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://www.meadowprintsandembroidery.com"
-ASSET_V = "60"
+ASSET_V = "62"
 TODAY = datetime.date.today().isoformat()
 
 BUSINESS = {
@@ -1284,6 +1284,26 @@ def build_404():
     (ROOT / "404.html").write_text(html)
 
 
+PRELOAD = '<script>try{if(!sessionStorage.getItem("mp-intro")){document.documentElement.classList.add("mp-preload");sessionStorage.setItem("mp-intro","1")}}catch(e){}</script>'
+
+
+def add_preloader():
+    """Put the once-per-session preloader flag in the <head> of every page (generated and hand-written)."""
+    import re as _re
+    n = 0
+    for f in ROOT.rglob("*.html"):
+        if "node_modules" in f.parts or ".git" in f.parts:
+            continue
+        h = f.read_text()
+        if "mp-intro" in h:
+            continue
+        h2, k = _re.subn(r'(<link rel="stylesheet" href="(?:/)?css/styles\.css[^"]*">)', r"\1\n" + PRELOAD.replace("\\", "\\\\"), h, count=1)
+        if k:
+            f.write_text(h2)
+            n += 1
+    return n
+
+
 def main():
     import sys
     import catalog_pages
@@ -1323,6 +1343,7 @@ def main():
     ])
     ai_pages.write_indexnow_key(ROOT)
     build_404()
+    add_preloader()
     print(f"built {len(towns)} town pages, hub, 2 service pages, {len(catalog['listings'])} catalog landing pages, "
           f"{len(catalog['products'])} product pages; patched {len(EXISTING)} existing pages; sitemap has {total} URLs")
 
