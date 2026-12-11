@@ -1,5 +1,50 @@
 """'Stitch it or print it?' decoration method quiz. Called from build_seo.py."""
 import json
+import pathlib
+
+# per quiz item answer: preferred styles first, then the rest of the matching catalog
+PICKS = [
+    (["tshirts"], None, ["PC54", "5000", "BC3001", "DT6000", "NL3600", "64000", "PC61", "PC450"], "tshirts", "shirt"),
+    (["hoodies"], "hood|sweatshirt|crew|fleece", ["PC78H", "PC90H", "18500", "PC78ZH", "DT6104", "ST254", "F281", "PC850H"], "hoodies", "hoodie"),
+    (["activewear", "wovens"], "polo|button|woven|oxford|twill shirt", ["K500", "K540", "ST650", "K420", "L500", "K500LS", "W100", "S608"], "activewear", "polo or shirt"),
+    (["hats"], None, ["C112", "CP90", "C914", "112", "CP80", "STC10", "C865", "CP91"], "hats", "hat"),
+    (["outerwear", "bags", "hoodies"], "jacket|vest|coat|parka|soft shell|tote|bag|backpack|duffel|pack", ["J317", "J754", "J790", "CT103828", "BG408", "BG204", "BG100", "B100"], "outerwear", "jacket or bag"),
+    (None, None, ["PC54", "K500", "C112", "PC78H", "J317", "BG408", "5000", "CP90"], None, "first item"),
+]
+
+
+def quote_cat(p):
+    n = p["name"].lower()
+    if p["cat"] == "tshirts": return "T-Shirts"
+    if p["cat"] == "hats": return "Hats &amp; Caps".replace("&amp;", "&")
+    if p["cat"] == "bags": return "Bags & Totes"
+    if "jacket" in n or "vest" in n or "parka" in n or "coat" in n or p["cat"] == "outerwear": return "Jackets & Outerwear"
+    if p["cat"] == "hoodies": return "Hoodies & Fleece"
+    if "polo" in n: return "Embroidered Polos"
+    if p["cat"] in ("activewear", "wovens"): return "Work shirts / company uniforms"
+    if p["cat"] == "promo": return "Accessories & Gifts"
+    return "Not sure yet"
+
+
+def product_picks(B):
+    import re, catalog_pages
+    prods = catalog_pages.load_products(B.ROOT)
+    by_style = {p["style"]: p for p in prods if p.get("style")}
+    out = []
+    for cats, rx, pref, browse, noun in PICKS:
+        chosen = [by_style[s] for s in pref if s in by_style]
+        if cats:
+            pool = [p for p in prods if p["cat"] in cats and (not rx or re.search(rx, p["name"], re.I))]
+            pool.sort(key=lambda p: (not p.get("best"), -(p.get("rating") or 0)))
+            for p in pool:
+                if len(chosen) >= 8: break
+                if p not in chosen: chosen.append(p)
+        items = [{"name": p["name"], "mfr": p["mfr"], "style": p["style"], "slug": p["slug"], "q": quote_cat(p),
+                  "img": f"images/blanks/{p['style']}.jpg" if (B.ROOT / f"images/blanks/{p['style']}.jpg").exists() else ""}
+                 for p in chosen[:8]]
+        labels = {"shirt": "t-shirts", "hoodie": "hoodies", "polo or shirt": "polos", "hat": "hats", "jacket or bag": "outerwear", "first item": "products"}
+        out.append({"noun": noun, "browseLabel": "Browse all " + labels[noun], "browse": f"products/{catalog_pages.CATS[browse][0]}" if browse else "products", "items": items})
+    return out
 
 PATH = "method-quiz.html"
 
@@ -103,6 +148,7 @@ def build(B):
             for qid, q, h, opts in QUESTIONS
         ],
         "results": RESULTS,
+        "picks": product_picks(B),
     }
     body = f"""
 <section class="page-hero quiz-hero">

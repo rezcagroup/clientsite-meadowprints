@@ -20,7 +20,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://www.meadowprintsandembroidery.com"
-ASSET_V = "58"
+ASSET_V = "60"
 TODAY = datetime.date.today().isoformat()
 
 BUSINESS = {

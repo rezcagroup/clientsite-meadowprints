@@ -56,18 +56,20 @@
     return { key: order[0][0], sc };
   }
 
-  function quoteHref(r) {
+  function quoteHref(r, pick) {
     const qty = ["Under 12", "12-24", "25-49", "100-249"][answers[1]];
     const lines = Q.map((q, i) => `${strip(q.q).replace(/\?$/, "")}: ${strip(q.options[answers[i]].label)}`);
-    const notes = `Method quiz result: ${r.name}\n` + lines.join("\n");
-    const p = new URLSearchParams({ decoration: r.decoration, notes });
-    if (qty) p.set("quantity", qty);
-    return "quote?" + p.toString();
+    const head = `Method quiz result: ${r.name}` + (pick ? `\nProduct: ${pick.mfr} ${pick.name} (${pick.style})` : "");
+    const p = new URLSearchParams({ decoration: r.decoration, quantity: qty, notes: head + "\n" + lines.join("\n"), method: r.name, qtylabel: strip(Q[1].options[answers[1]].label) });
+    if (pick) { p.set("product", pick.q); p.set("pick", `${pick.mfr} ${pick.name}`); p.set("style", pick.style); p.set("img", pick.img); }
+    else { const fallback = ["T-Shirts", "Hoodies & Fleece", "Embroidered Polos", "Hats & Caps", "Jackets & Outerwear", "Not sure yet"][answers[0]]; p.set("product", fallback); }
+    return "quote?" + p.toString() + "#quote-form";
   }
 
   function renderResult() {
     const { key } = decide();
     const r = D.results[key];
+    const pk = D.picks[answers[0]];
     const extra = [];
     const a = (i) => answers[i];
     if (a(1) === 0 && key !== "D") extra.push("Small orders are welcome. We'll confirm pricing for your quantity on the quote.");
@@ -83,12 +85,28 @@
         <div class="quiz-answers" aria-label="Your answers">
           ${Q.map((q, i) => `<span>${q.options[answers[i]].label}</span>`).join("")}
         </div>
-        <div class="hero-cta">
-          <a class="btn btn-accent btn-lg" href="${quoteHref(r)}">Get a free quote with this</a>
-          <a class="btn btn-outline btn-lg" href="${r.link[0]}">${r.link[1]}</a>
+        <div class="quiz-picker">
+          <span class="eyebrow">Last step</span>
+          <h3>Now pick your ${pk.noun}</h3>
+          <p class="quiz-help">Tap one and we'll fill out your quote. You just add your name and email.</p>
+          <div class="quiz-products">
+            ${pk.items.map((it, i) => `
+              <button type="button" class="quiz-prod" data-i="${i}">
+                <span class="quiz-prod-img">${it.img ? `<img src="${it.img}" alt="" loading="lazy" width="160" height="240">` : ""}</span>
+                <b>${it.name}</b><small>${it.mfr} ${it.style}</small>
+              </button>`).join("")}
+          </div>
+          <div class="quiz-picker-links">
+            <a href="${pk.browse}">${pk.browseLabel}</a>
+            <a href="${quoteHref(r)}">Skip, I haven't picked a product yet</a>
+          </div>
         </div>
-        <button type="button" class="quiz-retake" id="quiz-retake">Retake the quiz</button>
+        <div class="quiz-result-foot">
+          <a href="${r.link[0]}">${r.link[1]}</a>
+          <button type="button" class="quiz-retake" id="quiz-retake">Retake the quiz</button>
+        </div>
       </div>`;
+    stage.querySelectorAll(".quiz-prod").forEach(b => b.addEventListener("click", () => { location.href = quoteHref(r, pk.items[+b.dataset.i]); }));
     document.getElementById("quiz-retake").addEventListener("click", () => { step = 0; answers = []; show(); });
   }
 

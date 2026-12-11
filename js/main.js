@@ -235,6 +235,21 @@ document.addEventListener("DOMContentLoaded", () => {
     pick("decoration", qp.get("decoration")); pick("quantity", qp.get("quantity"));
     const msg = pf.querySelector('[name="message"]');
     if (msg && qp.get("notes") && !msg.value) msg.value = qp.get("notes") + "\n\n";
+    pick("product", qp.get("product"));
+    const box = document.getElementById("quiz-pick-summary");
+    if (box && qp.get("method")) {
+      const esc = (s) => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const img = (qp.get("img") || "").match(/^images\/blanks\/[A-Za-z0-9_-]+\.jpg$/) ? qp.get("img") : "";
+      box.innerHTML = `${img ? `<img src="${img}" alt="" width="72" height="108">` : ""}
+        <div><span class="eyebrow">Your quiz pick</span>
+        <strong>${esc(qp.get("pick") || qp.get("product"))}</strong>
+        <span>${esc(qp.get("method"))} &middot; ${esc(qp.get("qtylabel") || qp.get("quantity"))} pieces</span>
+        <span class="quiz-pick-note">We filled in the details below. Just add your name and email.</span></div>
+        <a href="method-quiz">Change</a>`;
+      box.hidden = false;
+      pf.id = pf.id || "quote-form";
+      setTimeout(() => { pf.querySelector('[name="first_name"]')?.focus({ preventScroll: true }); box.scrollIntoView({ block: "start", behavior: "smooth" }); }, 300);
+    }
   }
   // mobile nav
   const mob = document.getElementById("mobileNav");
