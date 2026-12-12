@@ -29,7 +29,67 @@
 <script>try{if(!sessionStorage.getItem("mp-intro")){document.documentElement.classList.add("mp-preload");sessionStorage.setItem("mp-intro","1")}}catch(e){}</script>
 </head>
 <body>
-<div id="site-header"></div>
+<div id="site-header"><a class="skip-link" href="#content">Skip to content</a>
+  <div class="topbar"><span class="tb-long">Free shipping on orders over $100 · Real humans, no order minimums on many items · </span><span class="tb-short">Free proof in 24 hours · </span><a href="quote">Get a free quote</a></div>
+  <header class="site-header">
+    <div class="container-wide nav">
+      <a class="brand" href="/" aria-label="Meadow Prints & Embroidery LLC - home"><img class="brand-logo" src="images/logo/logo-nav.png" alt="Meadow Prints & Embroidery LLC - custom apparel in Monmouth County, NJ" width="200" height="143"></a>
+      <nav class="nav-links" aria-label="Primary"><div class="nav-item"><a class="nav-top" href="products">Products</a><button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Products menu">▾</button><div class="dropdown">
+    <a href="custom-t-shirts"><span>Custom T-Shirts<small>Tees for any group</small></span></a>
+    <a href="screen-printing"><span>Screen Printing<small>Bold, durable prints</small></span></a>
+    <a href="products/hoodies"><span>Hoodies & Fleece<small>Cozy custom layers</small></span></a>
+    <a href="embroidery"><span>Embroidery<small>Polos, caps, jackets</small></span></a>
+    <a href="products/hats"><span>Hats & Caps<small>Stitched or printed</small></span></a>
+    <a href="products/bags"><span>Bags & Totes<small>Custom carry-alls</small></span></a>
+    <a href="products/promo"><span>Accessories & Gifts<small>Aprons, towels, socks, more</small></span></a></div></div><div class="nav-item"><a class="nav-top" href="use-cases">Use Cases</a><button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Use Cases menu">▾</button><div class="dropdown">
+    <a href="use-cases/businesses"><span>Businesses<small>Branded team gear</small></span></a>
+    <a href="school-spirit-wear"><span>Schools & Clubs<small>Spirit wear & merch</small></span></a>
+    <a href="event-shirts"><span>Events<small>Reunions, races, parties</small></span></a>
+    <a href="use-cases/family"><span>Family & Groups<small>Match the whole crew</small></span></a>
+    <a href="team-uniforms"><span>Sports Teams<small>Jerseys & practice gear</small></span></a>
+    <a href="fundraiser-shirts"><span>Fundraisers<small>Shirts for your cause</small></span></a></div></div><a href="embroidery">Embroidery</a><a href="gallery">Our Work</a><div class="nav-item"><a class="nav-top" href="work-apparel">Work Apparel</a><button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Work Apparel menu">▾</button><div class="dropdown">
+    <a href="work-apparel/landscaping"><span>Landscaping & Lawn Care<small>Landscaping crews</small></span></a>
+    <a href="work-apparel/construction"><span>Construction & General Contractors<small>Construction crews</small></span></a>
+    <a href="work-apparel/hvac"><span>HVAC<small>HVAC technicians</small></span></a>
+    <a href="work-apparel/plumbing"><span>Plumbing<small>Plumbers</small></span></a>
+    <a href="work-apparel/electrical"><span>Electricians<small>Electricians</small></span></a>
+    <a href="work-apparel/roofing"><span>Roofing & Siding<small>Roofing crews</small></span></a>
+    <a href="work-apparel/painting"><span>Painting Contractors<small>Painting crews</small></span></a>
+    <a href="work-apparel/pool-service"><span>Pool Service & Installation<small>Pool crews</small></span></a>
+    <a href="work-apparel/auto-repair"><span>Auto Repair & Body Shops<small>Shop crews</small></span></a>
+    <a href="hi-vis-safety-apparel"><span>Hi-Vis & Safety<small>ANSI vests, hoodies, jackets</small></span></a>
+    <a href="bulk-t-shirts"><span>Bulk T-Shirts<small>50 to 1,000+ shirts</small></span></a>
+    <a href="work-apparel"><span>All Trades<small>Every industry we outfit</small></span></a></div></div><a href="service-areas">Service Areas</a></nav>
+      <div class="nav-cta">
+        <a class="btn btn-outline btn-sm" href="quote">Get a Quote</a>
+        <a class="btn btn-accent btn-sm" href="products">Start an Order</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <div class="mn-head"><a class="brand" href="/" style="border:none"><img class="brand-logo" src="images/logo/logo-nav.png" alt="Meadow Prints & Embroidery LLC - custom apparel in Monmouth County, NJ" width="200" height="143"></a>
+    <button class="icon-btn" id="closeMobile" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a href="work-apparel">Work Apparel</a>
+    <a href="bulk-t-shirts">Bulk T-Shirts</a>
+    <a href="hi-vis-safety-apparel">Hi-Vis &amp; Safety</a>
+    <a href="products">Products</a>
+    <a href="products">Start an Order</a>
+    <a href="use-cases">Use Cases</a>
+    <a href="embroidery">Embroidery</a>
+    <a href="screen-printing">Screen Printing</a>
+    <a href="custom-t-shirts">Custom T-Shirts</a>
+    <a href="gallery">Our Work</a>
+    <a href="how-it-works">How It Works</a>
+    <a href="brands">Brands</a>
+    <a href="service-areas">Service Areas</a>
+    <a href="about">About</a>
+    <a href="guides">Guides</a>
+    <a href="faq">Help &amp; FAQ</a>
+    <a href="contact">Contact</a>
+    <a class="btn btn-primary btn-block" style="margin-top:14px" href="quote">Get a Free Quote</a>
+  </nav><!-- /site-header --></div>
 
 <section class="page-hero">
   <div class="container">
@@ -112,7 +172,27 @@
   </div>
 </section>
 
-<div id="site-footer"></div>
-<script src="js/main.js?v=66"></script>
+<div id="site-footer"><footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="/"><img class="brand-logo" src="images/logo/logo-nav.png" alt="Meadow Prints & Embroidery LLC - custom apparel in Monmouth County, NJ" width="200" height="143"></a>
+          <p>Custom apparel, screen printing &amp; embroidery in Monmouth County, NJ - designed with you, made to order, and shipped with care. <strong>Quality. Precision. Every stitch.</strong> Proudly independent since 2024.</p>
+        </div>
+        <div><h4>Shop</h4><a href="products">All Products</a><a href="brands">Brands</a><a href="custom-t-shirts">Custom T-Shirts</a><a href="screen-printing">Screen Printing</a><a href="embroidery">Embroidery</a><a href="products/hoodies">Hoodies</a><a href="products/hats">Hats & Caps</a><a href="products/promo">Accessories & Gifts</a></div>
+        <div><h4>Solutions</h4><a href="work-apparel">Work Apparel</a><a href="bulk-t-shirts">Bulk T-Shirts</a><a href="use-cases/businesses">Businesses</a><a href="use-cases/schools">Schools & Clubs</a><a href="use-cases/events">Events</a><a href="use-cases/sports">Sports Teams</a><a href="quote">Get a Quote</a></div>
+        <div><h4>Learn</h4><a href="guides">Guides</a><a href="how-it-works">How It Works</a><a href="products">Browse Products</a><a href="service-areas">Service Areas</a><a href="faq">Help & FAQ</a></div>
+        <div><h4>Company</h4><a href="about">About Us</a><a href="contact">Contact</a><a href="how-it-works/guarantee">Our Guarantee</a><a href="about/careers">Careers</a><a href="guides">Guides</a></div>
+      </div>
+      <div class="footer-areas"><strong>Proudly serving NJ, NYC &amp; the tri-state area</strong><a href="custom-apparel-freehold-nj">Freehold</a> · <a href="custom-apparel-red-bank-nj">Red Bank</a> · <a href="custom-apparel-middletown-nj">Middletown</a> · <a href="custom-apparel-howell-nj">Howell</a> · <a href="custom-apparel-marlboro-nj">Marlboro</a> · <a href="custom-apparel-morganville-nj">Morganville</a> · <a href="custom-apparel-freehold-township-nj">Freehold Township</a> · <a href="custom-apparel-englishtown-nj">Englishtown</a> · <a href="custom-apparel-manalapan-nj">Manalapan</a> · <a href="custom-apparel-holmdel-nj">Holmdel</a> · <a href="custom-apparel-asbury-park-nj">Asbury Park</a> · <a href="custom-apparel-long-branch-nj">Long Branch</a> · <a href="custom-apparel-wall-nj">Wall</a> · <a href="custom-apparel-neptune-nj">Neptune</a> · <a href="custom-apparel-tinton-falls-nj">Tinton Falls</a> · <a href="custom-apparel-ocean-township-nj">Ocean Township</a> · <a href="custom-apparel-eatontown-nj">Eatontown</a> · <a href="custom-apparel-colts-neck-nj">Colts Neck</a> · <a href="custom-apparel-hazlet-nj">Hazlet</a> · <a href="custom-apparel-belmar-nj">Belmar</a> · <a href="custom-apparel-manasquan-nj">Manasquan</a> · <a href="custom-apparel-toms-river-nj">Toms River</a> · <a href="custom-apparel-brick-nj">Brick</a> · <a href="custom-apparel-lakewood-nj">Lakewood</a> · <a href="custom-apparel-edison-nj">Edison</a> · <a href="custom-apparel-new-brunswick-nj">New Brunswick</a> · <a href="custom-apparel-hoboken-nj">Hoboken</a> · <a href="custom-apparel-jersey-city-nj">Jersey City</a> · <a href="custom-apparel-newark-nj">Newark</a> · <a href="custom-apparel-cherry-hill-nj">Cherry Hill</a> · <a href="custom-apparel-new-jersey">New Jersey</a> · <a href="custom-apparel-new-york-city">New York City</a> · <a href="custom-apparel-westchester-ny">Westchester</a> · <a href="custom-apparel-long-island-ny">Long Island</a> · <a href="custom-apparel-connecticut">Connecticut</a> · <a href="service-areas">All service areas</a></div>
+      <div class="footer-areas"><strong>Brands we embroider &amp; print</strong><a href="brands/port-authority">Port Authority</a> · <a href="brands/sport-tek">Sport-Tek</a> · <a href="brands/port-and-company">Port &amp; Company</a> · <a href="brands/carhartt">Carhartt</a> · <a href="brands/district">District</a> · <a href="brands/nike">Nike</a> · <a href="brands/bella-canvas">Bella+Canvas</a> · <a href="brands/the-north-face">The North Face</a> · <a href="brands/gildan">Gildan</a> · <a href="brands/richardson">Richardson</a> · <a href="brands/next-level">Next Level</a> · <a href="brands/comfort-colors">Comfort Colors</a> · <a href="brands">All brands</a></div>
+      <div class="footer-bottom">
+        <div>© 2026 Meadow Prints &amp; Embroidery LLC. All rights reserved. · <a href="tel:+17327636078">(732) 763-6078</a></div>
+        <nav class="footer-legal" aria-label="Legal"><a href="privacy">Privacy Policy</a><a href="terms">Terms of Service</a><a href="returns">Returns &amp; Refunds</a><a href="shipping">Shipping &amp; Delivery</a><a href="accessibility">Accessibility</a></nav>
+      </div>
+      <div class="footer-giant" aria-hidden="true">Every stitch.</div>
+    </div>
+  </footer><!-- /site-footer --></div>
+<script src="js/main.js?v=67"></script>
 </body>
 </html>

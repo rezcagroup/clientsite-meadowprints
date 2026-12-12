@@ -185,8 +185,9 @@ function toast(msg) {
 document.addEventListener("DOMContentLoaded", () => {
   const h = document.getElementById("site-header");
   const f = document.getElementById("site-footer");
-  if (h) h.innerHTML = buildHeader();
-  if (f) f.innerHTML = buildFooter();
+  // Pages normally ship with the header/footer already baked in (tools/bake_chrome.py); draw them only if missing.
+  if (h && !h.querySelector(".site-header")) h.innerHTML = buildHeader();
+  if (f && !f.querySelector(".site-footer")) f.innerHTML = buildFooter();
   // Phone action bar: quote + call always one tap away (not on the quote/contact pages themselves)
   if (!/^\/(quote|contact)(\.html)?\/?$/.test(location.pathname)) {
     document.body.insertAdjacentHTML("beforeend",

@@ -50,3 +50,12 @@ over the meadow-green brand color.
 ## Notes
 Forms post to Formspree (`FORM_ENDPOINT` in `js/main.js`). Add real
 product photos in place of the SVG placeholders.
+
+## Header/footer baking (SEO + no layout shift)
+The header and footer are still defined in `js/main.js`, but every page ships with them
+pre-rendered in the HTML. After changing `NAV_LINKS`, `buildHeader()` or `buildFooter()`
+(or after a generator rewrites pages), run:
+
+```bash
+python3 tools/bake_chrome.py
+```
