@@ -591,112 +591,148 @@ def town_chips(slugs, light=False):
 
 # ---------------------------------------------------------------- town pages
 def build_town(i, town, photos):
+    import zlib
+    import town_variety as V
     slug, name, intro, orders, nearby = town
     path = town_file(slug)
     pl = place(slug)
-    st, state = pl["st"], pl["state"]
+    st, state, county, region = pl["st"], pl["state"], pl["county"], pl["region"]
     plural = " & " in name
-    title = f"Custom T-Shirts & Embroidery in {name}, {st} | Meadow Prints"
-    desc = (f"Screen printing, embroidery and custom t-shirts for {name}, {st} businesses, crews, teams and schools. "
-            f"Bulk orders, free proof in 24 hours.")
-    photo, cap = photos[(i * 5) % len(photos)]
-    faqs = [
-        (f"Do you serve {name}, {st}?",
-         f"Yes. Meadow Prints &amp; Embroidery is based in Monmouth County, NJ and works with businesses, teams, schools and families in {name} "
-         f"across the tri-state area. Send us your idea through the <a href=\"quote\">quote form</a> and a real person replies within one business day."),
-        (f"How fast can I get custom shirts in {name}?",
-         f"Most {name} orders are finished about two weeks after you approve your proof, and rush production is available in as few as 3 days. "
-         f"You get a digital proof within 24 hours, and nothing is printed until you approve it."),
-        (f"Is there a minimum order for {name} customers?",
-         "Many products have no minimum - you can order a single embroidered polo or a handful of tees. "
-         "Screen printing is most cost-effective at 12 pieces and up, and we will always point you to the best method for your quantity."),
-    ]
+    ranks = V.profile(intro, orders)
+    main, second = ranks[0], ranks[1]
+    F, F2 = V.FOCUS[main], V.FOCUS[second]
+    fmt = lambda t: t.format(name=esc(name), st=st)
+    seed = zlib.crc32(slug.encode())
+
+    title = html.unescape(F["title"].format(name=name, st=st)) + " | Meadow Prints"
+    desc = (html.unescape(F["meta"].format(name=name, st=st)) + ". "
+            + ("Local delivery or free pickup in Monmouth County." if county == "Monmouth County"
+               else "Free proof within 24 hours, shipped to your door."))
+    photo, cap = V.pick_photo(photos, F["photo"], i)
+    tier, del_head, del_text, del_faq = V.delivery(name, st, county, region)
+
+    faqs = [(html.unescape(fmt(F["faqs"][seed % 2][0])), fmt(F["faqs"][seed % 2][1])),
+            (del_faq[0], del_faq[1]),
+            (html.unescape(fmt(F2["faqs"][(seed >> 3) % 2][0])), fmt(F2["faqs"][(seed >> 3) % 2][1]))]
+    if seed % 3 == 0:
+        faqs.append((f"Is there a minimum order in {name}?",
+                     "Many products have no minimum. Screen printing is most cost-effective at 12 pieces and up, and we'll "
+                     "point you to the best method for your quantity."))
     schemas = [
-        service_ld(f"Custom apparel, screen printing and embroidery in {name}, {st}", path,
+        service_ld(html.unescape(F["title"].format(name=name, st=st)), path,
                    {"@type": "City", "name": f"{name.replace(' & ', ' and ')}, {state}"}, desc),
         breadcrumb_ld([("Home", "index.html"), ("Service Areas", "service-areas.html"), (name, path)]),
         faq_ld([(q, strip_tags(a)) for q, a in faqs]),
     ]
-    order_items = "".join(f"\n        <li>{esc(o)}</li>" for o in orders)
-    body = f"""
-<section class="page-hero">
-  <div class="container">
-    <div class="breadcrumbs"><a href="/">Home</a> / <a href="service-areas">Service Areas</a> / {esc(name)}</div>
-    <span class="eyebrow">Serving {esc(name)}, {st} &middot; {esc(pl["county"])}</span>
-    <h1 style="font-size:clamp(1.9rem,4.4vw,3.2rem)">Custom T-Shirts, Screen Printing &amp; Embroidery in {esc(name)}, {st}</h1>
-    <p class="lead" style="max-width:68ch">{esc(intro)}</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="quote">Get a Free Quote</a>
-      <a class="btn btn-outline btn-lg" href="products">Browse Products</a>
-    </div>
-  </div>
-</section>
 
+    order_items = "".join(f"\n        <li>{esc(o)}</li>" for o in orders)
+    sec = {}
+    sec["orders"] = f"""
 <section class="container split">
   <div class="reveal">
     <span class="eyebrow">Popular in {esc(name)}</span>
     <h2>What {esc(name)} {"order" if plural else "orders"} most</h2>
-    <p class="lead">Every order is made for you, with a free proof before anything is printed or stitched.</p>
     <ul class="checklist mt2">{order_items}
     </ul>
-    <div class="hero-cta"><a class="btn btn-primary" href="quote">Start My {esc(name.split(" & ")[0])} Order</a><a class="btn btn-outline" href="gallery">See Our Work</a></div>
+    <div class="hero-cta"><a class="btn btn-primary" href="quote">Start My {esc(V.lead_word(name))} Order</a><a class="btn btn-outline" href="gallery">See Our Work</a></div>
   </div>
-  <div class="card reveal" style="padding:0;overflow:hidden"><img src="images/products/{photo}.jpg?v=8" alt="{esc(cap)} by Meadow Prints &amp; Embroidery, serving {esc(name)}, {st}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3"></div>
-</section>
+  <div class="card reveal" style="padding:0;overflow:hidden"><img src="images/products/{photo}.jpg?v=8" alt="{esc(cap)} by Meadow Prints &amp; Embroidery" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3"></div>
+</section>"""
 
+    links = "".join(f'\n      <a class="chip" href="{h}">{t}</a>' for t, h in F["links"])
+    extra = ""
+    if F.get("chips") == "work":
+        extra = f'\n    <div class="chip-row trade-grid mt2" style="justify-content:center">{work_chips()}\n    </div>'
+    g_title, g_href = F["guide"]
+    f_head, f_text = V.focus_copy(main, seed, esc(name), st)
+    sec["focus"] = f"""
 <section class="band-cream">
-  <div class="container">
-    <div class="center" style="max-width:660px;margin:0 auto 44px">
-      <span class="eyebrow">What we do</span>
-      <h2>Printing &amp; embroidery services for {esc(name)}</h2>
-      <p class="lead">One Monmouth County shop for printed tees, stitched logos and everything in between.</p>
-    </div>
-    {service_grid()}
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="center" style="max-width:620px;margin:0 auto 44px">
-      <span class="eyebrow">How it works</span>
-      <h2>From idea to your door in {esc(name)}</h2>
-    </div>
-    <div class="grid g3">
-      <div class="step reveal"><div class="step-num">1</div><h3>Tell us what you need</h3><p>Pick a product, give us a quantity, and email us your logo or idea. No logo yet? We will help you design one.</p></div>
-      <div class="step reveal"><div class="step-num">2</div><h3>Approve your proof</h3><p>You get a digital proof within 24 hours showing exact colors, sizing and placement.</p></div>
-      <div class="step reveal"><div class="step-num">3</div><h3>We make and deliver it</h3><p>Your order is printed or embroidered in-house, then packed and sent to you in {esc(name)}.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
   <div class="container center">
-    <span class="eyebrow">Work apparel</span>
-    <h2>Uniforms for {esc(name)} contractors &amp; crews</h2>
-    <p class="lead" style="max-width:60ch;margin:0 auto">Bulk work shirts, hi-vis safety apparel and Carhartt workwear for local trades, with your logo kept on file for reorders.</p>
-    <div class="chip-row trade-grid mt3" style="justify-content:center">{work_chips()}
-      <a class="chip active" href="work-apparel">All work apparel</a>
+    <span class="eyebrow">{F["eyebrow"]}</span>
+    <h2>{f_head}</h2>
+    <p class="lead" style="max-width:62ch;margin:0 auto">{f_text}</p>
+    <div class="chip-row mt3" style="justify-content:center">{links}
+    </div>{extra}
+    <p class="muted mt2">Guide: <a href="{g_href}">{g_title}</a></p>
+  </div>
+</section>"""
+
+    links2 = " &middot; ".join(f'<a href="{h}">{t}</a>' for t, h in F2["links"][:3])
+    sec["second"] = f"""
+<section>
+  <div class="container" style="max-width:820px">
+    <span class="eyebrow">Also popular here</span>
+    <h2>{F2["eyebrow"]}</h2>
+    <p>{V.focus_copy(second, seed >> 5, esc(name), st)[1]}</p>
+    <p class="muted">{links2}</p>
+  </div>
+</section>"""
+
+    names = V.SERVICE_ORDER[main]
+    cards = [c for n in names for c in SERVICE_CARDS if c[1] == n]
+    card_html = "".join(
+        f'\n      <a class="card reveal" style="padding:26px" href="{h}"><div style="font-size:2rem"><span data-icon="{ic}"></span></div>'
+        f'<h3 class="mt2">{n}</h3><p class="muted mb0">{t}</p></a>' for ic, n, t, h in cards)
+    sec["services"] = f"""
+<section>
+  <div class="container">
+    <h2 class="center" style="margin-bottom:32px">Where {esc(name)} orders usually start</h2>
+    <div class="grid g2">{card_html}
     </div>
   </div>
-</section>
+</section>"""
 
+    sec["delivery"] = f"""
 <section class="band-cream">
   <div class="container" style="max-width:820px">
-    <h2 style="margin-bottom:20px">{esc(name)} custom apparel FAQ</h2>
+    <span class="eyebrow">{esc(county)} &middot; {esc(region)}</span>
+    <h2>{esc(del_head)}</h2>
+    <p class="lead">{esc(del_text)}</p>
+    <p>You get a digital proof within 24 hours of sending your idea, and nothing is made until you approve it. Production is about two weeks after approval, with rush available on many orders. <a href="how-it-works">How ordering works</a> &middot; <a href="shipping">Shipping &amp; delivery</a></p>
+  </div>
+</section>"""
+
+    sec["faq"] = f"""
+<section>
+  <div class="container" style="max-width:820px">
+    <h2 style="margin-bottom:20px">Questions from {esc(name)} customers</h2>
     {accordion(faqs)}
   </div>
-</section>
+</section>"""
 
-<section>
+    sec["nearby"] = f"""
+<section class="band-cream">
   <div class="container center">
-    <span class="eyebrow">Nearby</span>
-    <h2>Also serving towns near {esc(name)}</h2>
+    <h2>Near {esc(name)}</h2>
     <div class="chip-row mt3" style="justify-content:center">{town_chips(nearby)}
-      <a class="chip" href="service-areas">All Monmouth County towns</a>
+      <a class="chip" href="service-areas">All service areas</a>
+    </div>
+  </div>
+</section>"""
+
+    layouts = [["orders", "focus", "services", "second", "delivery", "faq", "nearby"],
+               ["focus", "orders", "delivery", "services", "faq", "second", "nearby"],
+               ["orders", "delivery", "focus", "faq", "second", "services", "nearby"],
+               ["focus", "services", "orders", "second", "faq", "delivery", "nearby"]]
+    order = layouts[seed % len(layouts)]
+    if tier == "tier1" and order.index("delivery") > 3:
+        order.remove("delivery"); order.insert(2, "delivery")
+
+    body = f"""
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> / <a href="service-areas">Service Areas</a> / {esc(name)}</div>
+    <span class="eyebrow">{esc(name)}, {st} &middot; {esc(county)}</span>
+    <h1 style="font-size:clamp(1.9rem,4.4vw,3.2rem)">{fmt(F["h1"])}</h1>
+    <p class="lead" style="max-width:68ch">{esc(intro)}</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="quote">Get a Free Quote</a>
+      <a class="btn btn-outline btn-lg" href="{F["links"][0][1]}">{F["links"][0][0]}</a>
     </div>
   </div>
 </section>
-{cta(f"Ready to outfit your {esc(name.split(' & ')[0])} crew?", "Tell us about your project and a real Meadow specialist will reply within one business day.")}"""
+{"".join(sec[k] for k in order)}
+{cta(f"Ready to order for {esc(V.lead_word(name))}?", "Tell us what you need and a real Meadow specialist will reply within one business day.")}"""
     (ROOT / path).write_text(page(path, title, desc, schemas, body))
     return path
 
